@@ -1,6 +1,6 @@
 # אתר א.ס. איתם סחר + סטודיו אירועים עם AI
 
-אתר סטטי בעברית (RTL), נפרד לגמרי ממערכת הכספים שבשורש המאגר.
+אתר סטטי בעברית (RTL). מערכת הכספים הקודמת הוסרה מהמאגר (נשמרת בהיסטוריית git).
 
 | קובץ | מה יש בו |
 |---|---|
@@ -38,7 +38,7 @@
 3. ⚙️ Project Settings ← מסמנים "Show appsscript.json" ← מדביקים את `backend/appsscript.json`.
 4. Project Settings ← Script Properties ← Add:
    - `ANTHROPIC_API_KEY` = המפתח משלב 1
-   - `OWNER_EMAIL` = הכתובת שאליה יגיעו ההזמנות (למשל office@asitam.co.il)
+   - `OWNER_EMAIL` = הכתובת שאליה יגיעו ההזמנות (למשל Miki@as-itam.co.il)
 5. בוחרים את הפונקציה `setup` ולוחצים Run. מאשרים את ההרשאות (Drive, Sheets, Gmail, חיבור חיצוני). ביומן יופיעו קישורים לגיליון ולתיקייה שנוצרו.
 6. Deploy ← New deployment ← Web app:
    - Execute as: **Me**
@@ -58,12 +58,12 @@ API_URL: "https://script.google.com/macros/s/XXXX/exec",
 כל עוד `API_URL` ריק, האתר עובד ב**מצב הדגמה**: ה-AI רץ מקומית בדפדפן (מנוע מילות מפתח), וההזמנה לא נשלחת אלא מוצגת להורדה.
 
 ### שלב 4: אחסון
-המלצה: **Netlify** (חינם, HTTPS, חיבור לדומיין asitam.co.il):
+המלצה: **Netlify** (חינם, HTTPS, חיבור לדומיין as-itam.co.il):
 1. ב-https://app.netlify.com ← Add new site ← Import from Git ← בוחרים את המאגר `print_house`.
-2. Base directory: `website` · Build command: ריק · Publish directory: `website`.
-3. Domain management ← מוסיפים `asitam.co.il` ומעדכנים אצל רשם הדומיין את רשומות ה-DNS לפי ההוראות.
+2. Base directory: ריק · Build command: ריק · Publish directory: `.` (שורש המאגר).
+3. Domain management ← מוסיפים `as-itam.co.il` ומעדכנים אצל רשם הדומיין את רשומות ה-DNS לפי ההוראות.
 
-חלופה: GitHub Pages של המאגר, והאתר יהיה זמין בנתיב `/website/`.
+חלופה: GitHub Pages של המאגר (Settings ← Pages ← Branch: main, תיקייה `/`), והאתר יהיה זמין בכתובת הראשית של Pages.
 
 ## לפני עלייה לאוויר
 - [ ] למלא שם רכז/ת נגישות ב-`accessibility.html`.
