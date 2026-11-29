@@ -13,7 +13,7 @@ window.SITE_CONFIG = {
     phone: "03-9515333",
     phoneIntl: "+97239515333",
     fax: "03-9614448",
-    email: "office@asitam.co.il",
+    email: "Miki@as-itam.co.il",
     whatsapp: "", // לדוגמה: "972501234567" — ריק = הכפתור לא יוצג
     address: "אליהו איתן 3, בית גירון, א.ת. החדש, ראשון לציון 7570305",
     mapsQuery: "אליהו איתן 3 ראשון לציון",

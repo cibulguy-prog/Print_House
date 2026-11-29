@@ -8,15 +8,15 @@
  *
  * הגדרות (Project Settings → Script Properties):
  *   ANTHROPIC_API_KEY  — מפתח API של Anthropic (חובה ל-AI; בלעדיו האתר משתמש במנוע המקומי)
- *   OWNER_EMAIL        — לאן לשלוח הזמנות (ברירת מחדל: office@asitam.co.il)
+ *   OWNER_EMAIL        — לאן לשלוח הזמנות (ברירת מחדל: Miki@as-itam.co.il)
  *   AI_DAILY_LIMIT     — מקסימום בקשות AI ביום (ברירת מחדל 400)
  * SHEET_ID ו-FOLDER_ID נוצרים אוטומטית בהפעלה הראשונה של setup().
  *
  * פריסה: Deploy → New deployment → Web app → Execute as: Me → Who has access: Anyone.
- * את כתובת ה-/exec מדביקים ב-website/assets/js/config.js בשדה API_URL.
+ * את כתובת ה-/exec מדביקים ב-assets/js/config.js בשדה API_URL.
  */
 
-var DEFAULT_OWNER = 'office@asitam.co.il';
+var DEFAULT_OWNER = 'Miki@as-itam.co.il';
 var BUSINESS = 'א.ס. איתם סחר בע"מ';
 var MODEL = 'claude-opus-5-5';
 
