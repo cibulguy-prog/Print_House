@@ -7,8 +7,8 @@
   --card: #fffdf8;
   --ink: #1c1b19;
   --ink-2: #34312c;
-  --text: #2b2925;
-  --muted: #6b6459;
+  --text: #262420;
+  --muted: #57514a;
   --line: #ddd3c2;
   --line-2: #c9bca6;
   --red: #9e2b1f;
@@ -41,6 +41,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; font-size: calc(17px * var(--fs)); scroll-padding-top: 90px; }
+@media (min-width: 1000px) { html { font-size: calc(18px * var(--fs)); } }
 body {
   margin: 0; font-family: var(--font); font-weight: 400; color: var(--text); background: var(--paper);
   line-height: 1.75; -webkit-font-smoothing: antialiased;
@@ -66,7 +67,8 @@ a:hover { color: var(--red-2); }
 .section { padding-block: clamp(64px, 9vw, 112px); position: relative; }
 .section-head { max-width: 640px; margin-bottom: 2.6rem; }
 .section-head.center { margin-inline: auto; text-align: center; }
-.lead { font-size: 1.16rem; color: var(--muted); line-height: 1.8; }
+.lead { font-size: 1.14rem; color: var(--muted); line-height: 1.85; max-width: 62ch; }
+p { max-width: 70ch; }
 
 /* כותרת־על קטנה */
 .eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-weight: 500; font-size: .95rem; color: var(--red); margin-bottom: .9rem; }
@@ -112,8 +114,8 @@ a:hover { color: var(--red-2); }
 .main-nav ul { list-style: none; display: flex; gap: .4rem; margin: 0; padding: 0; }
 .main-nav a { display: block; padding: .5rem .8rem; color: var(--ink); text-decoration: none; font-weight: 400; position: relative; }
 .main-nav a::after { content: ""; position: absolute; inset-inline: .8rem; bottom: .25rem; height: 1px; background: var(--red); transform: scaleX(0); transition: transform .2s; }
-.main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--red); }
-.main-nav a:hover::after, .main-nav a[aria-current="page"]::after { transform: scaleX(1); }
+.main-nav a:hover, .main-nav a.active, .main-nav a[aria-current="page"] { color: var(--red); }
+.main-nav a:hover::after, .main-nav a.active::after, .main-nav a[aria-current="page"]::after { transform: scaleX(1); }
 .header-cta { display: flex; gap: .6rem; align-items: center; }
 .nav-toggle { display: none; background: none; border: 0; width: 48px; height: 48px; cursor: pointer; color: var(--ink); }
 .nav-toggle svg { width: 28px; height: 28px; }
@@ -144,7 +146,15 @@ a:hover { color: var(--red-2); }
 figcaption { font-size: .88rem; color: var(--muted); margin-top: .7rem; }
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-photo img { max-height: 420px; }
+  .hero-photo img { max-height: 380px; border-width: 6px; }
+  .hero-photo figcaption { display: none; }
+}
+@media (max-width: 560px) {
+  .hero h1 { font-size: 2.9rem; }
+  .hero .lead { font-size: 1.06rem; }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .photo-card { display: none; }
+  .section { padding-block: 56px; }
 }
 .hero-facts {
   list-style: none; margin: clamp(48px, 7vw, 80px) 0 0; padding: 1.2rem 0 1.1rem; display: grid; grid-template-columns: repeat(4, 1fr);
@@ -161,7 +171,8 @@ figcaption { font-size: .88rem; color: var(--muted); margin-top: .7rem; }
 }
 
 /* ---- ראשי פרקים ---- */
-.chapters { padding-block: clamp(56px, 8vw, 96px); }
+.chapters { padding-block: clamp(56px, 8vw, 96px) clamp(64px, 9vw, 104px); }
+.chapters .container { border-top: 4px double var(--ink); padding-top: clamp(40px, 6vw, 64px); }
 .chapters-title { text-align: center; font-size: clamp(1.5rem, 2.6vw, 1.9rem); margin-bottom: 2.4rem; }
 .toc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
 .toc li { display: flex; border-inline-start: 1px solid var(--line); }
@@ -176,10 +187,16 @@ figcaption { font-size: .88rem; color: var(--muted); margin-top: .7rem; }
 .toc-card:hover .go { border-color: var(--red); }
 .toc-card:hover .go svg { transform: translateY(3px); }
 @media (max-width: 860px) {
+  .chapters-title { text-align: start; margin-bottom: 1rem; }
   .toc { grid-template-columns: 1fr; }
   .toc li { border-inline-start: 0; border-top: 1px solid var(--line); }
   .toc li:first-child { border-top: 0; }
-  .toc-card { padding: 1.6rem 0; }
+  .toc-card { padding: 1.1rem 0; display: grid; grid-template-columns: auto 1fr auto; column-gap: .9rem; align-items: baseline; }
+  .toc-card .num { margin: 0; }
+  .toc-card h3 { margin: 0; font-size: 1.35rem; }
+  .toc-card p { grid-column: 2 / 4; margin: .3rem 0 0; font-size: .95rem; }
+  .toc-card .go { grid-column: 3; grid-row: 1; border: 0; font-size: 0; padding: 0; }
+  .toc-card .go svg { width: 20px; height: 20px; }
 }
 
 /* ---- פרק 1: מוצרים (רשימת קטלוג) ---- */
@@ -190,7 +207,7 @@ figcaption { font-size: .88rem; color: var(--muted); margin-top: .7rem; }
 .catalog { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); counter-reset: c; }
 .catalog li {
   counter-increment: c; display: grid; grid-template-columns: 2.6rem 1fr 1.25fr; gap: 1rem; align-items: baseline;
-  padding: 1.15rem 0; border-bottom: 1px solid var(--line);
+  padding: 1.25rem 0; border-bottom: 1px solid var(--line);
 }
 .catalog li::before { content: counter(c, decimal-leading-zero); font: 400 .95rem var(--font); color: var(--muted); font-variant-numeric: tabular-nums; }
 .catalog h3 { margin: 0; font-size: 1.32rem; }
@@ -204,6 +221,14 @@ figcaption { font-size: .88rem; color: var(--muted); margin-top: .7rem; }
   .catalog li { grid-template-columns: 2.2rem 1fr; row-gap: .15rem; padding: 1rem 0; }
   .catalog p { grid-column: 2; }
 }
+
+/* מעבר לפרק הבא */
+.next-chapter { display: flex; align-items: center; gap: .6rem; margin-top: 2.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font: 500 1.2rem var(--font-head); }
+.next-chapter span { font: 400 .9rem var(--font); color: var(--muted); }
+.next-chapter svg { width: 18px; height: 18px; color: var(--red); transition: transform .2s; }
+.next-chapter:hover { color: var(--red); }
+.next-chapter:hover svg { transform: translateY(3px); }
+.promo-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.8rem; align-items: center; }
 
 /* ---- פרק 2: עיצוב לאירועים ---- */
 .studio-promo { background: var(--paper-2); border-block: 1px solid var(--line); overflow: hidden; }
@@ -229,7 +254,7 @@ figcaption { font-size: .88rem; color: var(--muted); margin-top: .7rem; }
 @media (max-width: 480px) { .samples { height: 330px; } }
 
 /* ---- פרק 3: מי אנחנו וצור קשר ---- */
-.about-row { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; margin-bottom: 3.4rem; }
+.about-row { max-width: 760px; margin-bottom: 2.8rem; }
 .about-row .lead { margin-bottom: .8rem; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
 .stats li { padding: 1rem 0 .9rem; border-bottom: 1px solid var(--line); }
