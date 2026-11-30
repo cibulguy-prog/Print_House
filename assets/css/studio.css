@@ -12,7 +12,7 @@
 .stepper button .n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-weight: 800; color: var(--ink); }
 .stepper button[aria-current=step] { border-color: var(--ink); color: var(--ink); box-shadow: var(--shadow); }
 .stepper button[aria-current=step] .n { background: var(--magenta); color: #fff; }
-.stepper button.done .n { background: var(--ok); color: #fff; }
+.stepper button.done .n { background: var(--ink); color: #fff; }
 .stepper button:disabled { cursor: not-allowed; opacity: .6; }
 
 .step { padding: 28px 0 40px; }
@@ -144,10 +144,8 @@ fieldset.group legend { font: 700 1.1rem var(--font-head); color: var(--ink); pa
 .panel-tabs { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
 .tablist { background: var(--paper-2); }
 .tablist button[aria-selected=true] { background: var(--card); border-bottom-color: var(--red); }
-.ai-box { position: relative; background: linear-gradient(135deg, rgba(0,145,199,.07), rgba(123,47,247,.06) 50%, rgba(209,0,111,.07)); border: 1px solid transparent; border-radius: 10px;
-  background-clip: padding-box; box-shadow: 0 0 0 1px rgba(123, 47, 247, .22); }
-#tab-ai svg { color: #d1006f; }
-.tablist button#tab-ai[aria-selected=true] { border-image: var(--ai-grad) 1; }
+.ai-box { background: #faf1ee; border: 1px solid #e8cfc8; border-radius: var(--radius); }
+#tab-ai svg { color: var(--red); }
 .preview-stage { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); }
 fieldset.group { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
 .chip { background: var(--card); border-radius: 2px; border-width: 1px; }
