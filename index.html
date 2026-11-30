@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>א.ס. איתם סחר | בית דפוס בראשון לציון מאז 1995</title>
   <meta name="description" content="א.ס. איתם סחר בע&quot;מ — בית דפוס בראשון לציון מאז 1995: קונספט, עיצוב גרפי והדפסה. כרטיסי ביקור, פליירים, מגנטים, מדבקות, קטלוגים, לוחות שנה ועיצוב הזמנות ותפריטים לאירועים בעזרת AI.">
-  <meta name="theme-color" content="#14183a">
+  <meta name="theme-color" content="#1c1b19">
   <meta property="og:title" content="א.ס. איתם סחר — גוונים חדשים לעסק שלך">
   <meta property="og:description" content="בית דפוס בראשון לציון מאז 1995. עצבו הזמנות, תפריטים ומגנטים לאירוע בעזרת AI וקבלו הצעת מחיר.">
   <meta property="og:locale" content="he_IL">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Bellefair&family=Assistant:wght@400;500&family=Karantina:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
   <script type="application/ld+json">
   {
@@ -59,11 +59,14 @@
     <symbol id="i-arch" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 42V22a14 14 0 0 1 28 0v20zM16 42V24a8 8 0 0 1 16 0v18"/></symbol>
     <symbol id="i-briefcase" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="6" y="14" width="36" height="26" rx="3"/><path d="M18 14v-4h12v4M6 24h36"/></symbol>
     <symbol id="i-confetti" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 40l8-24 16 16zM28 8l2 4M38 12l-4 2M36 22l4 1M24 16c2-4 6-4 8-8"/></symbol>
+    <symbol id="i-reg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="6.5"/><path d="M12 1v22M1 12h22"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   </defs>
 </svg>
 
 <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
 
+<div class="topbar"><div class="container"><span>ראשון–חמישי 07:30–19:30<span class="sep" aria-hidden="true">|</span>שישי 09:00–13:00</span><span class="tb-addr">אליהו איתן 3, א.ת. החדש, ראשון לציון<span class="sep" aria-hidden="true">|</span><a data-tel href="tel:+97239515333">03-9515333</a></span></div></div>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="א.ס. איתם סחר — דף הבית">
@@ -72,15 +75,16 @@
     </a>
     <nav id="main-nav" class="main-nav" aria-label="ניווט ראשי">
       <ul>
-        <li><a href="#products">מוצרים ושירותים</a></li>
-        <li><a href="events.html">עיצוב לאירועים</a></li>
+        <li><a href="#products">מוצרים</a></li>
+        <li><a class="nav-ai" href="#events"><svg aria-hidden="true"><use href="#i-spark"/></svg>עיצוב לאירועים</a></li>
         <li><a href="#about">מי אנחנו</a></li>
         <li><a href="#contact">צור קשר</a></li>
       </ul>
     </nav>
     <div class="header-cta">
+      <a class="btn btn-primary btn-sm btn-quote" href="#contact">הצעת מחיר</a>
       <a class="btn btn-ghost btn-sm btn-call" data-tel href="tel:+97239515333"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>03-9515333</span><span class="sr-only">התקשרו אלינו</span></a>
-            <button class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="פתיחת תפריט"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <button class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="פתיחת תפריט"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
@@ -89,86 +93,100 @@
   <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">בית דפוס · ראשון לציון · מאז 1995</span>
-        <h1 id="hero-title">גוונים חדשים<br>לעסק שלך</h1>
-        <p class="lead">קונספט, עיצוב גרפי והדפסה תחת קורת גג אחת. עבודה מוקפדת, נייר טוב ויחס אישי, כמו פעם.</p>
+      <div class="hero-text">
+        <span class="eyebrow">בית דפוס בראשון לציון · מאז 1995</span>
+        <h1 id="hero-title">גוונים חדשים <em>לעסק שלך</em></h1>
+        <p class="lead">קונספט, עיצוב גרפי והדפסה תחת קורת גג אחת. מכרטיס ביקור ועד קטלוג, עם יחס אישי של בית דפוס משפחתי.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#products">המוצרים והשירותים שלנו</a>
-          <a class="btn btn-ghost" href="#contact">לקבלת הצעת מחיר</a>
+          <a class="btn btn-primary" href="#contact">לקבלת הצעת מחיר</a>
+          <a class="btn btn-ghost" href="#products">למוצרים שלנו</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg class="stamp" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="3"/>
-          <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          <circle cx="100" cy="100" r="52" fill="none" stroke="currentColor" stroke-width="1.2"/>
-          <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="1.5 8.5" stroke-linecap="round"/>
-          <text x="100" y="96" text-anchor="middle" font-size="15" fill="currentColor">מאז</text>
-          <text x="100" y="124" text-anchor="middle" font-size="30" font-weight="900" fill="currentColor">1995</text>
-        </svg>
-        <div class="card-stack">
-          <div class="paper p1"><small>הזמנה לחתונה</small><span class="t">נועה &amp; איתי</span><span class="rule"></span><small>י״א בסיון · גן האירועים</small></div>
-          <div class="paper p2"><small>כרטיס ביקור</small><span class="t">א.ס. איתם</span><span class="rule"></span><small>03-9515333</small></div>
-        </div>
-      </div>
+      <figure class="hero-photo">
+        <img src="assets/img/work/calendars.jpg" width="1170" height="1556" alt="לוחות שנה שולחניים, לוח שנה מגנטי ופנקס שהודפסו בבית הדפוס">
+        <figcaption><strong>מהעבודות שלנו</strong>לוחות שנה ממותגים ללקוחות</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- PRODUCTS & SERVICES -->
+  <!-- ראשי פרקים -->
+  <nav class="chapters" aria-label="מה תמצאו באתר">
+    <div class="container">
+      <ol class="toc">
+        <li><a class="toc-card" href="#products"><span class="ti"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h2>מוצרי דפוס</h2><p>כרטיסי ביקור, ניירת משרדית, פליירים, מגנטים, קטלוגים ולוחות שנה.</p><span class="go">לכל המוצרים<svg aria-hidden="true"><use href="#i-down"/></svg></span></a></li>
+        <li><a class="toc-card" href="#events"><span class="ti"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><h2>עיצוב אישי לאירועים</h2><p>הזמנות, תפריטים ומגנטים לאירוע. מעצבים לבד בעזרת AI, ואנחנו מדפיסים.</p><span class="go">איך זה עובד<svg aria-hidden="true"><use href="#i-down"/></svg></span></a></li>
+        <li><a class="toc-card" href="#contact"><span class="ti"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><h2>מי אנחנו וצור קשר</h2><p>בית דפוס משפחתי בראשון לציון. שעות פעילות, טלפון ופנייה מהירה.</p><span class="go">לפרטים<svg aria-hidden="true"><use href="#i-down"/></svg></span></a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- מוצרים -->
   <section id="products" class="section" aria-labelledby="products-title">
     <div class="container">
       <div class="section-head center reveal">
-        <span class="eyebrow">מוצרים ושירותים</span>
-        <h2 id="products-title">כל מה שאפשר להדפיס, במקום אחד</h2>
+        <span class="eyebrow">מוצרי דפוס</span>
+        <h2 id="products-title">כל מה שהעסק שלכם צריך להדפיס</h2>
+        <p class="lead">עבודה קטנה ודחופה או הפקה גדולה, אנחנו מלווים מהרעיון, דרך העיצוב ועד המוצר המוגמר.</p>
       </div>
       <div class="products-grid">
-        <article class="product reveal"><div class="pi"><svg aria-hidden="true"><use href="#i-card"/></svg></div><h3>כרטיסי ביקור</h3><p>מגוון ניירות, למינציה וגימורים.</p></article>
-        <article class="product reveal"><div class="pi"><svg aria-hidden="true"><use href="#i-envelope"/></svg></div><h3>ניירת משרדית</h3><p>נייר מכתבים, מעטפות, טפסים ופנקסים.</p></article>
-        <article class="product reveal"><div class="pi"><svg aria-hidden="true"><use href="#i-flyer"/></svg></div><h3>פליירים ודיוור ישיר</h3><p>כולל הדפסת נתונים משתנים.</p></article>
-        <article class="product reveal"><div class="pi"><svg aria-hidden="true"><use href="#i-sticker"/></svg></div><h3>מגנטים ומדבקות</h3><p>בכל צורה וגודל, לעסקים ולאירועים.</p></article>
-        <article class="product reveal"><div class="pi"><svg aria-hidden="true"><use href="#i-book"/></svg></div><h3>ספרים, חוברות וקטלוגים</h3><p>בכריכות ובפורמטים שונים.</p></article>
-        <article class="product reveal"><div class="pi"><svg aria-hidden="true"><use href="#i-cal"/></svg></div><h3>לוחות שנה ומחברות</h3><p>ממותגים עם הלוגו שלכם.</p></article>
-        <article class="product reveal"><div class="pi"><svg aria-hidden="true"><use href="#i-flyer"/></svg></div><h3>פוסטרים ותעודות</h3><p>פורמטים גדולים ותעודות הוקרה.</p></article>
-        <article class="product reveal"><div class="pi"><svg aria-hidden="true"><use href="#i-pen"/></svg></div><h3>קונספט ועיצוב גרפי</h3><p>מיתוג, לוגו ועיצוב על ידי המעצבים שלנו.</p></article>
-        <article class="product product-feature reveal" id="events" aria-labelledby="custom-title">
-          <div class="pf-text">
-            <span class="pf-tag">חדש</span>
-            <h3 id="custom-title">עיצוב בהתאמה אישית לאירועים</h3>
-            <p>הזמנות, תפריטים, מגנטים ומספרי שולחן. בוחרים אירוע, מעצבים בעצמכם בעזרת AI, ושולחים אלינו להצעת מחיר.</p>
-          </div>
-          <div class="pf-actions">
-            <span class="pf-label" id="pick-ev">לאיזה אירוע?</span>
-            <div class="ev-pills" role="group" aria-labelledby="pick-ev"><a class="ev-pill" href="events.html?event=wedding">חתונה</a><a class="ev-pill" href="events.html?event=barmitzva">בר מצווה</a><a class="ev-pill" href="events.html?event=batmitzva">בת מצווה</a><a class="ev-pill" href="events.html?event=birthday">יום הולדת</a><a class="ev-pill" href="events.html?event=brit">ברית / בריתה</a><a class="ev-pill" href="events.html?event=hina">חינה</a><a class="ev-pill" href="events.html?event=corporate">אירוע חברה</a></div>
-            <a class="btn btn-primary" href="events.html">לעיצוב בהתאמה אישית</a>
-          </div>
-        </article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-card"/></svg></span><h3>כרטיסי ביקור</h3><p>מגוון ניירות, למינציה וגימורים מיוחדים.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-envelope"/></svg></span><h3>ניירת משרדית</h3><p>נייר מכתבים, מעטפות, טפסים ופנקסים.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-flyer"/></svg></span><h3>פליירים ודיוור ישיר</h3><p>כולל הדפסת נתונים משתנים.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-sticker"/></svg></span><h3>מגנטים ומדבקות</h3><p>בכל צורה וגודל, לעסקים ולאירועים.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3>חוברות וקטלוגים</h3><p>בכריכה רכה, קשה או ספירלה.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><h3>לוחות שנה ומחברות</h3><p>שולחניים, מגנטיים וקיר, עם הלוגו שלכם.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-flyer"/></svg></span><h3>פוסטרים ותעודות</h3><p>פורמטים גדולים ותעודות הוקרה.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><h3>קונספט ועיצוב גרפי</h3><p>מיתוג, לוגו ועיצוב על ידי המעצבים שלנו.</p></article>
+      </div>
+      <p class="products-note">צריכים משהו שלא מופיע כאן? <a href="#contact">ספרו לנו ונחזור עם הצעת מחיר</a></p>
+    </div>
+  </section>
+
+  <!-- עיצוב לאירועים -->
+  <section id="events" class="section section-tint" aria-labelledby="events-title">
+    <div class="container">
+      <div class="studio-card">
+        <div class="studio-text reveal">
+          <span class="eyebrow">חדש · עיצוב אישי לאירועים</span>
+          <h2 id="events-title">מעצבים בעצמכם, אנחנו מדפיסים</h2>
+          <p class="lead">הזמנות, תפריטים, מספרי שולחן, מגנטים ומדבקות. ה-AI מציע עיצובים, אתם מתאימים אותם, ואנחנו מכינים לדפוס.</p>
+          <ol class="mini-steps">
+            <li>בוחרים אירוע ומוצר</li>
+            <li>מתארים במילים שלכם, וה-AI מציע עיצובים</li>
+            <li>משנים טקסט וצבעים, שולחים ומקבלים הצעת מחיר</li>
+          </ol>
+          <span class="ev-label" id="pick-ev">התחילו מהאירוע שלכם:</span>
+          <div class="ev-pills" role="group" aria-labelledby="pick-ev"><a class="ev-pill" href="events.html?event=wedding">חתונה</a><a class="ev-pill" href="events.html?event=barmitzva">בר מצווה</a><a class="ev-pill" href="events.html?event=batmitzva">בת מצווה</a><a class="ev-pill" href="events.html?event=birthday">יום הולדת</a><a class="ev-pill" href="events.html?event=brit">ברית / בריתה</a><a class="ev-pill" href="events.html?event=hina">חינה</a><a class="ev-pill" href="events.html?event=corporate">אירוע חברה</a></div>
+          <a class="btn btn-ai" href="events.html"><svg aria-hidden="true"><use href="#i-spark"/></svg>לסטודיו העיצוב עם AI</a>
+        </div>
+        <div class="studio-visual"><div class="samples" aria-label="דוגמאות לעיצובים מהסטודיו" role="img" data-samples></div></div>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="section section-alt" aria-labelledby="about-title">
+  <!-- מי אנחנו -->
+  <section id="about" class="section" aria-labelledby="about-title">
     <div class="container about-grid">
+      <figure class="about-photo reveal">
+        <img src="assets/img/work/notebooks.jpg" width="1170" height="873" alt="חוברות, מחברת ספירלה ממותגת וקטלוג שהודפסו בבית הדפוס">
+      </figure>
       <div class="reveal">
         <span class="eyebrow">מי אנחנו</span>
-        <h2 id="about-title">מדפיסים לעסקים מאז 1995</h2>
-        <p class="lead">א.ס. איתם סחר בע"מ הוא בית דפוס ותיק באזור התעשייה החדש של ראשון לציון. כל עבודה מתחילה אצלנו ברעיון, עוברת דרך עיצוב קפדני ומסתיימת בהדפסה איכותית.</p>
-        <p>עסקים, משרדים, מוסדות ולקוחות פרטיים חוזרים אלינו שנה אחרי שנה בזכות הניסיון, הדיוק והיחס האישי.</p>
+        <h2 id="about-title">בית דפוס עם ניסיון של 30 שנה</h2>
+        <p class="lead">א.ס. איתם סחר בע"מ נוסד ב-1995 באזור התעשייה החדש של ראשון לציון. כל עבודה מתחילה אצלנו ברעיון, עוברת עיצוב קפדני ומסתיימת בהדפסה מדויקת.</p>
+        <ul class="stats">
+          <li><strong>1995</strong><span>שנת הקמה</span></li>
+          <li><strong>30+</strong><span>שנות ניסיון</span></li>
+          <li><strong>3 שלבים</strong><span>קונספט, עיצוב ודפוס</span></li>
+        </ul>
       </div>
-      <ul class="about-facts reveal">
-        <li><strong>1995</strong><span>שנת הקמה</span></li>
-        <li><strong>קונספט</strong><span>רעיון ותכנון</span></li>
-        <li><strong>עיצוב</strong><span>סטודיו גרפי בבית</span></li>
-        <li><strong>דפוס</strong><span>הדפסה וגימור</span></li>
-      </ul>
     </div>
   </section>
 
-  <!-- HOURS & CONTACT -->
-  <section id="contact" class="section" aria-labelledby="contact-title">
+  <!-- צור קשר -->
+  <section id="contact" class="section section-tint" aria-labelledby="contact-title">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head center reveal">
         <span class="eyebrow">צור קשר</span>
         <h2 id="contact-title">נשמח לשמוע מכם</h2>
         <p class="lead">התקשרו, קפצו לביקור או השאירו פרטים, ונחזור אליכם עם הצעת מחיר.</p>
@@ -223,10 +241,10 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="index.html" style="color:#fff"><img src="assets/img/logo-mark.svg" alt="" width="46" height="46"><span><span class="brand-name">א.ס. איתם סחר בע"מ</span><span class="brand-sub" style="color:#aab0d6">גוונים חדשים לעסק שלך</span></span></a>
+        <a class="brand" href="index.html"><img src="assets/img/logo-mark.svg" alt="" width="46" height="46"><span><span class="brand-name">א.ס. איתם סחר בע"מ</span><span class="brand-sub">גוונים חדשים לעסק שלך</span></span></a>
         <p style="margin-top:1rem">בית דפוס מאז 1995. קונספט, עיצוב גרפי והדפסה.</p>
       </div>
-      <div><h3>ניווט</h3><ul><li><a href="#products">מוצרים ושירותים</a></li><li><a href="events.html">עיצוב לאירועים</a></li><li><a href="#about">מי אנחנו</a></li><li><a href="#contact">צור קשר</a></li></ul></div>
+      <div><h3>ניווט</h3><ul><li><a href="#products">מוצרים</a></li><li><a href="#events">עיצוב לאירועים</a></li><li><a href="#contact">מי אנחנו וצור קשר</a></li><li><a href="events.html">סטודיו העיצוב</a></li></ul></div>
       <div><h3>יצירת קשר</h3><ul><li>טל': <a data-tel href="tel:+97239515333">03-9515333</a></li><li>פקס: 03-9614448</li><li><a data-mail href="mailto:Miki@as-itam.co.il">Miki@as-itam.co.il</a></li></ul></div>
       <div><h3>כתובת</h3><p>אליהו איתן 3, בית גירון<br>א.ת. החדש, ראשון לציון<br>מיקוד 7570305</p></div>
     </div>
@@ -258,5 +276,8 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/studio-catalog.js"></script>
+<script src="assets/js/studio-render.js"></script>
+<script src="assets/js/home-samples.js"></script>
 </body>
 </html>

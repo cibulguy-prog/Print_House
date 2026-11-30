@@ -94,11 +94,15 @@
     el.textContent = s.text;
     el.classList.add(s.open ? "is-open" : "is-closed");
   });
+  // טבלת שעות מקובצת: ימים רצופים עם אותן שעות מוצגים בשורה אחת
   document.querySelectorAll("[data-hours-table]").forEach(function (tbl) {
-    var H = CFG.hours || [], today = nowInIsrael().day, body = "";
-    for (var i = 0; i < 7; i++) {
-      body += '<tr class="' + (i === today ? "today" : "") + '"><th scope="row">יום ' + DAYS[i] + "</th><td>" +
-        (H[i] ? H[i][0] + "–" + H[i][1] : "סגור") + "</td></tr>";
+    var H = CFG.hours || [], today = nowInIsrael().day, body = "", i = 0;
+    var key = function (d) { return H[d] ? H[d][0] + "–" + H[d][1] : "סגור"; };
+    while (i < 7) {
+      var j = i; while (j + 1 < 7 && key(j + 1) === key(i)) j++;
+      var label = i === j ? DAYS[i] : DAYS[i] + "–" + DAYS[j];
+      body += '<tr class="' + (today >= i && today <= j ? "today" : "") + '"><th scope="row">' + label + "</th><td>" + key(i) + "</td></tr>";
+      i = j + 1;
     }
     tbl.querySelector("tbody").innerHTML = body;
   });
@@ -148,6 +152,18 @@
     document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
   } else {
     document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+
+  // ---------- הדגשת הפרק הנוכחי בתפריט ----------
+  var navLinks = [].slice.call(document.querySelectorAll('.main-nav a[href^="#"]'));
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    navLinks.forEach(function (a) { var t = document.querySelector(a.getAttribute("href")); if (t) spy.observe(t); });
   }
 
   // ---------- form validation helper ----------
