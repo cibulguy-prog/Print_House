@@ -131,3 +131,21 @@ fieldset.group legend { font: 700 1.1rem var(--font-head); color: var(--ink); pa
 .progress-box .spinner { width: 42px; height: 42px; border-color: #eee; border-top-color: var(--magenta); border-width: 5px; margin-bottom: .8rem; }
 .demo-note { background: #fff6cc; border: 1px solid #f0d870; color: #5c4700; border-radius: 12px; padding: .7rem 1rem; font-size: .93rem; margin-bottom: 1rem; }
 .owner-link { font-size: .85rem; color: var(--muted); }
+
+/* ===== vintage layer ===== */
+.studio-hero { padding: 28px 0 6px; }
+.stepper button, .choice .card, .panel-tabs, .preview-stage, fieldset.group, .done-card, .variant, .swatch, .tpl, .font-opt, .chip, .seg { border-radius: var(--radius); }
+.stepper button { background: var(--surface); }
+.stepper button[aria-current=step] { box-shadow: none; border-width: 2px; }
+.choice .card { background: var(--surface); }
+.choice input:checked + .card { box-shadow: 0 0 0 3px rgba(158, 58, 43, .18); }
+.tablist { background: var(--surface-2); }
+.panel-tabs, fieldset.group { background: var(--surface); }
+.ai-box { background: #fbf4e6 var(--paper); border: 1px dashed #c4b496; border-radius: var(--radius); }
+.preview-stage { background: var(--surface-2) var(--paper); }
+.chip { background: var(--surface); }
+.done-card { background: var(--surface); }
+.choices-compact { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
+.choices-compact .card { flex-direction: row; justify-content: center; padding: .75rem .9rem; gap: .6rem; }
+.choices-compact .card svg { width: 30px; height: 30px; }
+.choices-compact .card strong { font-size: 1.02rem; }
