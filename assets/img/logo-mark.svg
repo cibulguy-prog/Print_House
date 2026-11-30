@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="א.ס. איתם">
-  <circle cx="32" cy="32" r="31" fill="#2a2622"/>
-  <circle cx="32" cy="32" r="27.5" fill="none" stroke="#e9dfcc" stroke-width="1" opacity=".55"/>
+  <circle cx="32" cy="32" r="31" fill="#1d2742"/>
+  <circle cx="32" cy="32" r="27.5" fill="none" stroke="#f5eddc" stroke-width="1" opacity=".5"/>
   <g style="mix-blend-mode:screen">
-    <circle cx="26" cy="27" r="10.5" fill="#2f6a70"/>
-    <circle cx="38" cy="27" r="10.5" fill="#9e3a2b"/>
-    <circle cx="32" cy="38" r="10.5" fill="#c8952c"/>
+    <circle cx="26" cy="27" r="10.5" fill="#17807f"/>
+    <circle cx="38" cy="27" r="10.5" fill="#d4462c"/>
+    <circle cx="32" cy="38" r="10.5" fill="#e6a520"/>
   </g>
-  <circle cx="32" cy="31" r="3.6" fill="#2a2622"/>
+  <circle cx="32" cy="31" r="3.6" fill="#1d2742"/>
 </svg>
