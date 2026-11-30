@@ -77,10 +77,12 @@
       <ul>
         <li><a href="#products">מוצרים</a></li>
         <li><a class="nav-ai" href="#events"><svg aria-hidden="true"><use href="#i-spark"/></svg>עיצוב לאירועים</a></li>
-        <li><a href="#contact">מי אנחנו וצור קשר</a></li>
+        <li><a href="#about">מי אנחנו</a></li>
+        <li><a href="#contact">צור קשר</a></li>
       </ul>
     </nav>
     <div class="header-cta">
+      <a class="btn btn-primary btn-sm btn-quote" href="#contact">הצעת מחיר</a>
       <a class="btn btn-ghost btn-sm btn-call" data-tel href="tel:+97239515333"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>03-9515333</span><span class="sr-only">התקשרו אלינו</span></a>
       <button class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="פתיחת תפריט"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
@@ -88,98 +90,106 @@
 </header>
 
 <main id="main">
-  <!-- שער -->
+  <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <p class="masthead-line">בית דפוס בראשון לציון · מאז 1995</p>
-          <h1 id="hero-title">גוונים חדשים <em>לעסק שלך</em></h1>
-          <p class="lead">קונספט, עיצוב גרפי והדפסה תחת קורת גג אחת. לוחות שנה, מחברות, כרטיסי ביקור, קטלוגים וכל מה שהעסק שלכם צריך להדפיס, עם יחס אישי של בית דפוס משפחתי.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">לקבלת הצעת מחיר</a>
-            <a class="link-arrow" href="#products">למוצרים שלנו<svg aria-hidden="true"><use href="#i-down"/></svg></a>
-          </div>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">בית דפוס בראשון לציון · מאז 1995</span>
+        <h1 id="hero-title">גוונים חדשים <em>לעסק שלך</em></h1>
+        <p class="lead">קונספט, עיצוב גרפי והדפסה תחת קורת גג אחת. מכרטיס ביקור ועד קטלוג, עם יחס אישי של בית דפוס משפחתי.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">לקבלת הצעת מחיר</a>
+          <a class="btn btn-ghost" href="#products">למוצרים שלנו</a>
         </div>
-        <figure class="hero-photo">
-          <img src="assets/img/work/calendars.jpg" width="1170" height="1556" alt="לוחות שנה שולחניים, לוח שנה מגנטי ופנקס שהודפסו בבית הדפוס">
-          <figcaption>מהעבודות שלנו: לוחות שנה ממותגים ללקוחות</figcaption>
-        </figure>
       </div>
+      <figure class="hero-photo">
+        <img src="assets/img/work/calendars.jpg" width="1170" height="1556" alt="לוחות שנה שולחניים, לוח שנה מגנטי ופנקס שהודפסו בבית הדפוס">
+        <figcaption><strong>מהעבודות שלנו</strong>לוחות שנה ממותגים ללקוחות</figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- ראשי פרקים -->
-  <nav class="chapters" aria-labelledby="toc-title">
+  <nav class="chapters" aria-label="מה תמצאו באתר">
     <div class="container">
-      <h2 class="chapters-title" id="toc-title">מה תמצאו כאן</h2>
       <ol class="toc">
-        <li><a class="toc-card" href="#products"><span class="num">פרק א׳</span><h3>מוצרי דפוס</h3><p>כרטיסי ביקור, ניירת משרדית, פליירים, מגנטים, קטלוגים, לוחות שנה ועוד. מהרעיון ועד המוצר המודפס.</p><span class="go">לכל המוצרים<svg aria-hidden="true"><use href="#i-down"/></svg></span></a></li>
-        <li><a class="toc-card" href="#events"><span class="num">פרק ב׳</span><h3>עיצוב אישי לאירועים</h3><p>הזמנות, תפריטים ומגנטים לחתונה, בר מצווה או יום הולדת. מעצבים לבד בעזרת AI, ואנחנו מדפיסים.</p><span class="go">איך זה עובד<svg aria-hidden="true"><use href="#i-down"/></svg></span></a></li>
-        <li><a class="toc-card" href="#contact"><span class="num">פרק ג׳</span><h3>מי אנחנו וצור קשר</h3><p>בית דפוס משפחתי באזור התעשייה החדש של ראשון לציון. שעות פעילות, טלפון ופנייה מהירה.</p><span class="go">לפרטים<svg aria-hidden="true"><use href="#i-down"/></svg></span></a></li>
+        <li><a class="toc-card" href="#products"><span class="ti"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h2>מוצרי דפוס</h2><p>כרטיסי ביקור, ניירת משרדית, פליירים, מגנטים, קטלוגים ולוחות שנה.</p><span class="go">לכל המוצרים<svg aria-hidden="true"><use href="#i-down"/></svg></span></a></li>
+        <li><a class="toc-card" href="#events"><span class="ti"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><h2>עיצוב אישי לאירועים</h2><p>הזמנות, תפריטים ומגנטים לאירוע. מעצבים לבד בעזרת AI, ואנחנו מדפיסים.</p><span class="go">איך זה עובד<svg aria-hidden="true"><use href="#i-down"/></svg></span></a></li>
+        <li><a class="toc-card" href="#contact"><span class="ti"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><h2>מי אנחנו וצור קשר</h2><p>בית דפוס משפחתי בראשון לציון. שעות פעילות, טלפון ופנייה מהירה.</p><span class="go">לפרטים<svg aria-hidden="true"><use href="#i-down"/></svg></span></a></li>
       </ol>
     </div>
   </nav>
 
-  <!-- פרק א: מוצרים -->
-  <section id="products" class="section products" aria-labelledby="products-title">
-    <div class="container products-layout">
-      <div class="products-aside reveal">
-        <span class="eyebrow">פרק א׳ · מוצרי דפוס</span>
+  <!-- מוצרים -->
+  <section id="products" class="section" aria-labelledby="products-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">מוצרי דפוס</span>
         <h2 id="products-title">כל מה שהעסק שלכם צריך להדפיס</h2>
         <p class="lead">עבודה קטנה ודחופה או הפקה גדולה, אנחנו מלווים מהרעיון, דרך העיצוב ועד המוצר המוגמר.</p>
-        <figure class="photo-card">
-          <img src="assets/img/work/notebooks.jpg" width="1170" height="873" loading="lazy" alt="חוברות, מחברת ספירלה ממותגת וקטלוג שהודפסו בבית הדפוס">
-          <figcaption>חוברות, קטלוגים ומחברות ספירלה</figcaption>
-        </figure>
       </div>
-      <div>
-        <ol class="catalog">
-          <li class="reveal"><h3>כרטיסי ביקור</h3><p>מגוון ניירות, למינציה וגימורים מיוחדים.</p></li>
-          <li class="reveal"><h3>ניירת משרדית</h3><p>נייר מכתבים, מעטפות, טפסים ופנקסים.</p></li>
-          <li class="reveal"><h3>פליירים ודיוור ישיר</h3><p>כולל הדפסת נתונים משתנים.</p></li>
-          <li class="reveal"><h3>מגנטים ומדבקות</h3><p>בכל צורה וגודל, לעסקים ולאירועים.</p></li>
-          <li class="reveal"><h3>ספרים, חוברות וקטלוגים</h3><p>בכריכה רכה, קשה או ספירלה.</p></li>
-          <li class="reveal"><h3>לוחות שנה ומחברות</h3><p>שולחניים, מגנטיים וקיר, ממותגים עם הלוגו שלכם.</p></li>
-          <li class="reveal"><h3>פוסטרים ותעודות</h3><p>פורמטים גדולים ותעודות הוקרה.</p></li>
-          <li class="reveal"><h3>קונספט ועיצוב גרפי</h3><p>מיתוג, לוגו ועיצוב על ידי המעצבים שלנו.</p></li>
-        </ol>
-        <p class="products-note">ועוד: פולדרים, מעטפות ממותגות ומוצרים בהתאמה אישית. <a href="#contact">ספרו לנו מה אתם צריכים</a></p>
-        <a class="next-chapter" href="#events"><span>הפרק הבא</span>עיצוב אישי לאירועים<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      <div class="products-grid">
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-card"/></svg></span><h3>כרטיסי ביקור</h3><p>מגוון ניירות, למינציה וגימורים מיוחדים.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-envelope"/></svg></span><h3>ניירת משרדית</h3><p>נייר מכתבים, מעטפות, טפסים ופנקסים.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-flyer"/></svg></span><h3>פליירים ודיוור ישיר</h3><p>כולל הדפסת נתונים משתנים.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-sticker"/></svg></span><h3>מגנטים ומדבקות</h3><p>בכל צורה וגודל, לעסקים ולאירועים.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3>חוברות וקטלוגים</h3><p>בכריכה רכה, קשה או ספירלה.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><h3>לוחות שנה ומחברות</h3><p>שולחניים, מגנטיים וקיר, עם הלוגו שלכם.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-flyer"/></svg></span><h3>פוסטרים ותעודות</h3><p>פורמטים גדולים ותעודות הוקרה.</p></article>
+        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><h3>קונספט ועיצוב גרפי</h3><p>מיתוג, לוגו ועיצוב על ידי המעצבים שלנו.</p></article>
       </div>
+      <p class="products-note">צריכים משהו שלא מופיע כאן? <a href="#contact">ספרו לנו ונחזור עם הצעת מחיר</a></p>
     </div>
   </section>
 
-  <!-- פרק ב: עיצוב לאירועים -->
-  <section id="events" class="section studio-promo" aria-labelledby="events-title">
-    <div class="container promo-grid">
-      <div class="reveal">
-        <span class="eyebrow">פרק ב׳ · עיצוב אישי לאירועים</span>
-        <h2 id="events-title">מעצבים בעצמכם, אנחנו מדפיסים</h2>
-        <p class="lead">הזמנות, תפריטים, מספרי שולחן, מגנטים ומדבקות לאירוע שלכם. ה-AI מציע עיצובים, אתם מתאימים אותם, ואנחנו מכינים לדפוס.</p>
-        <ol class="mini-steps">
-          <li>בוחרים אירוע ומוצר</li>
-          <li>מתארים במילים שלכם, וה-AI מציע עיצובים</li>
-          <li>משנים טקסט וצבעים, שולחים ומקבלים הצעת מחיר</li>
-        </ol>
-        <span class="ev-label" id="pick-ev">התחילו מהאירוע שלכם:</span>
-        <div class="ev-pills" role="group" aria-labelledby="pick-ev"><a class="ev-pill" href="events.html?event=wedding">חתונה</a><a class="ev-pill" href="events.html?event=barmitzva">בר מצווה</a><a class="ev-pill" href="events.html?event=batmitzva">בת מצווה</a><a class="ev-pill" href="events.html?event=birthday">יום הולדת</a><a class="ev-pill" href="events.html?event=brit">ברית / בריתה</a><a class="ev-pill" href="events.html?event=hina">חינה</a><a class="ev-pill" href="events.html?event=corporate">אירוע חברה</a></div>
-        <div class="promo-actions"><a class="btn btn-ai" href="events.html"><svg aria-hidden="true"><use href="#i-spark"/></svg>לסטודיו העיצוב עם AI</a><a class="link-arrow" href="#contact">או דברו איתנו<svg aria-hidden="true"><use href="#i-down"/></svg></a></div>
-      </div>
-      <div class="samples" aria-label="דוגמאות לעיצובים מהסטודיו" role="img" data-samples></div>
-    </div>
-  </section>
-
-  <!-- פרק ג: מי אנחנו וצור קשר -->
-  <section id="contact" class="section" aria-labelledby="contact-title">
+  <!-- עיצוב לאירועים -->
+  <section id="events" class="section section-tint" aria-labelledby="events-title">
     <div class="container">
-      <div class="about-row" id="about">
-        <div class="reveal">
-          <span class="eyebrow">פרק ג׳ · מי אנחנו וצור קשר</span>
-          <h2 id="contact-title">בית דפוס עם ניסיון של 30 שנה</h2>
-          <p class="lead">א.ס. איתם סחר בע"מ נוסד ב-1995 באזור התעשייה החדש של ראשון לציון. כל עבודה מתחילה אצלנו ברעיון, עוברת עיצוב קפדני ומסתיימת בהדפסה מדויקת.</p>
-          <p>התקשרו, קפצו לביקור או השאירו פרטים, ונחזור אליכם עם הצעת מחיר.</p>
+      <div class="studio-card">
+        <div class="studio-text reveal">
+          <span class="eyebrow">חדש · עיצוב אישי לאירועים</span>
+          <h2 id="events-title">מעצבים בעצמכם, אנחנו מדפיסים</h2>
+          <p class="lead">הזמנות, תפריטים, מספרי שולחן, מגנטים ומדבקות. ה-AI מציע עיצובים, אתם מתאימים אותם, ואנחנו מכינים לדפוס.</p>
+          <ol class="mini-steps">
+            <li>בוחרים אירוע ומוצר</li>
+            <li>מתארים במילים שלכם, וה-AI מציע עיצובים</li>
+            <li>משנים טקסט וצבעים, שולחים ומקבלים הצעת מחיר</li>
+          </ol>
+          <span class="ev-label" id="pick-ev">התחילו מהאירוע שלכם:</span>
+          <div class="ev-pills" role="group" aria-labelledby="pick-ev"><a class="ev-pill" href="events.html?event=wedding">חתונה</a><a class="ev-pill" href="events.html?event=barmitzva">בר מצווה</a><a class="ev-pill" href="events.html?event=batmitzva">בת מצווה</a><a class="ev-pill" href="events.html?event=birthday">יום הולדת</a><a class="ev-pill" href="events.html?event=brit">ברית / בריתה</a><a class="ev-pill" href="events.html?event=hina">חינה</a><a class="ev-pill" href="events.html?event=corporate">אירוע חברה</a></div>
+          <a class="btn btn-ai" href="events.html"><svg aria-hidden="true"><use href="#i-spark"/></svg>לסטודיו העיצוב עם AI</a>
         </div>
+        <div class="studio-visual"><div class="samples" aria-label="דוגמאות לעיצובים מהסטודיו" role="img" data-samples></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- מי אנחנו -->
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="container about-grid">
+      <figure class="about-photo reveal">
+        <img src="assets/img/work/notebooks.jpg" width="1170" height="873" alt="חוברות, מחברת ספירלה ממותגת וקטלוג שהודפסו בבית הדפוס">
+      </figure>
+      <div class="reveal">
+        <span class="eyebrow">מי אנחנו</span>
+        <h2 id="about-title">בית דפוס עם ניסיון של 30 שנה</h2>
+        <p class="lead">א.ס. איתם סחר בע"מ נוסד ב-1995 באזור התעשייה החדש של ראשון לציון. כל עבודה מתחילה אצלנו ברעיון, עוברת עיצוב קפדני ומסתיימת בהדפסה מדויקת.</p>
+        <ul class="stats">
+          <li><strong>1995</strong><span>שנת הקמה</span></li>
+          <li><strong>30+</strong><span>שנות ניסיון</span></li>
+          <li><strong>3 שלבים</strong><span>קונספט, עיצוב ודפוס</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- צור קשר -->
+  <section id="contact" class="section section-tint" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">צור קשר</span>
+        <h2 id="contact-title">נשמח לשמוע מכם</h2>
+        <p class="lead">התקשרו, קפצו לביקור או השאירו פרטים, ונחזור אליכם עם הצעת מחיר.</p>
       </div>
       <div class="contact-grid">
         <div class="panel reveal" id="hours">
