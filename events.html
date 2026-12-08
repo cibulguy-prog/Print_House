@@ -165,7 +165,8 @@
             <p>אפשר להוסיף תמונה (למשל של בני הזוג או של חתן/כלת המצווה). התמונה תופיע בעיגול מעל הטקסט, ובמגנט לצד הטקסט.</p>
             <div class="field"><label for="photo-input">בחירת תמונה <span class="hint">(JPG או PNG)</span></label><input type="file" id="photo-input" accept="image/*"></div>
             <button type="button" class="btn btn-ghost btn-sm" id="photo-remove" hidden>הסרת התמונה</button>
-            <p class="hint" style="color:var(--muted);font-size:.9rem;margin-top:1rem">לאיכות הדפסה טובה מומלץ להעלות תמונה ברזולוציה גבוהה. נבדוק את התמונה לפני ההדפסה.</p>
+            <p class="photo-quality" id="photo-quality" aria-live="polite" hidden></p>
+            <p class="hint" style="color:var(--muted);font-size:.9rem;margin-top:1rem">ההדפסה נעשית ב-300 DPI, ולכן כדאי להעלות את התמונה המקורית ברזולוציה מלאה (לא צילום מסך ולא תמונה שנשלחה בוואטסאפ). נבדוק את התמונה לפני ההדפסה.</p>
           </div>
         </div>
 
@@ -176,9 +177,27 @@
           <p class="preview-meta" id="preview-meta"></p>
           <div class="preview-tools">
             <button type="button" class="btn btn-ghost btn-sm" id="undo" disabled>ביטול שינוי</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="guides" aria-pressed="true" title="הקו המקווקו מסמן את האזור הבטוח לטקסט">קווי עזר לדפוס</button>
             <button type="button" class="btn btn-ghost btn-sm" id="dl-preview">הורדת תצוגה מקדימה</button>
             <button type="button" class="btn btn-dark btn-sm" id="dl-print" hidden>הורדת קובץ דפוס (PDF)</button>
           </div>
+          <aside class="print-specs" aria-labelledby="ps3-title">
+          <svg class="ps-diagram" viewBox="0 0 150 190" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="148" height="188" class="ps-bleed"/>
+            <rect x="15" y="15" width="120" height="160" class="ps-trim"/>
+            <rect x="29" y="29" width="92" height="132" class="ps-safe"/>
+            <text x="75" y="84" class="ps-t">טקסט</text><text x="75" y="102" class="ps-t">ומסגרות</text><text x="75" y="120" class="ps-t">כאן</text>
+          </svg>
+          <div>
+            <h3 id="ps3-title">כך יוצא קובץ הדפוס</h3>
+            <ul>
+              <li class="k-dpi"><strong>רזולוציה 300 DPI</strong> בגודל ההדפסה בפועל.</li>
+              <li class="k-bleed"><strong>גלישה (בליד) של 3–5 מ"מ מכל צד.</strong> הרקע והתמונות ממשיכים אל מעבר לקו החיתוך, כדי שלא יישאר פס לבן.</li>
+              <li class="k-safe"><strong>שוליים בטוחים של 3–5 מ"מ.</strong> טקסט, לוגו ומסגרות במרחק 3–5 מ"מ לפחות מקו החיתוך, כדי שלא ייחתכו.</li>
+            </ul>
+            <p class="ps-note">הסטודיו מכין את הקובץ לפי המפרט באופן אוטומטי: 300 DPI, גלישה של 3 מ"מ מכל צד, וכל הטקסטים והמסגרות נשארים לפחות 5 מ"מ מהקצה. הקו המקווקו בתצוגה מסמן את האזור הבטוח.</p>
+          </div>
+        </aside>
         </div>
       </div>
     </section>
@@ -229,6 +248,9 @@
             </div>
           </fieldset>
 
+          <div class="specs-line" role="note">
+            <strong>הקובץ שיישלח אלינו מוכן לדפוס:</strong> PDF ברזולוציה 300 DPI, עם גלישה של 3 מ"מ מכל צד, וטקסטים ומסגרות במרחק 5 מ"מ לפחות מהקצה, לפי מפרט הקבצים של בית הדפוס.
+          </div>
           <button type="submit" class="btn btn-primary" id="submit-order"><svg aria-hidden="true"><use href="#i-mail"/></svg>שליחת העיצוב לקבלת הצעת מחיר</button>
           <div id="order-status" class="form-status" aria-live="polite"></div>
         </form>

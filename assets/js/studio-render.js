@@ -181,7 +181,9 @@
   // ---------- frames (trim rect) ----------
   function frame(ctx, kind, W, H, c, base, round) {
     if (kind === "none") return;
-    var fi = base * 0.045, lw = base * 0.0045;
+    var lw = base * 0.0045;
+    // המסגרת לעולם לא קרובה לקו החיתוך יותר מהשוליים הבטוחים (כולל עובי הקו והקישוטים בפינות)
+    var fi = Math.max(base * 0.045, S.PRINT.safeMm + lw + base * 0.02);
     ctx.strokeStyle = c.accent; ctx.fillStyle = c.accent; ctx.lineWidth = lw;
     if (round) {
       var cx = W / 2, cy = H / 2, rr = Math.min(W, H) / 2 - fi;
@@ -400,7 +402,9 @@
       im.src = src;
     });
   }
+  var lastPhotoMm = null; // גודל מסגרת התמונה בהדפסה, לבדיקת רזולוציה
   function drawPhoto(ctx, img, x, y, w, h, shape, c, base) {
+    lastPhotoMm = { w: w, h: h };
     ctx.save();
     ctx.beginPath();
     if (shape === "circle") { ctx.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, Math.PI * 2); }
@@ -415,6 +419,28 @@
     ctx.beginPath();
     if (shape === "circle") ctx.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, Math.PI * 2); else ctx.roundRect(x, y, w, h, base * 0.04);
     ctx.stroke();
+  }
+
+  // ---------- print safety ----------
+  // טקסט ותמונה נשארים בתוך האזור הבטוח: לפחות safeMm מקו החיתוך
+  function clampSafe(box, W, H) {
+    var s = S.PRINT.safeMm;
+    var x0 = Math.max(box.x, s), y0 = Math.max(box.y, s);
+    var x1 = Math.min(box.x + box.w, W - s), y1 = Math.min(box.y + box.h, H - s);
+    return { x: x0, y: y0, w: Math.max(1, x1 - x0), h: Math.max(1, y1 - y0) };
+  }
+  // קווי עזר בתצוגה המקדימה: קו מקווקו של האזור הבטוח
+  function drawGuides(ctx, P, unit) {
+    var s = S.PRINT.safeMm, W = P.w, H = P.h;
+    ctx.save();
+    ctx.lineWidth = 1.2 * unit; ctx.setLineDash([5 * unit, 4 * unit]);
+    ctx.strokeStyle = "rgba(255,255,255,.9)";
+    ctx.beginPath();
+    if (P.round) ctx.arc(W / 2, H / 2, Math.min(W, H) / 2 - s, 0, Math.PI * 2); else ctx.rect(s, s, W - 2 * s, H - 2 * s);
+    ctx.stroke();
+    ctx.lineDashOffset = 4.5 * unit; ctx.strokeStyle = "rgba(0,150,220,.95)";
+    ctx.stroke();
+    ctx.restore();
   }
 
   // ---------- main ----------
@@ -436,6 +462,7 @@
       box = { x: a.x0 + base * 0.07, y: a.top + rr * 0.42, w: a.x1 - a.x0 - base * 0.14, h: a.bottom - a.top - rr * 0.42 - base * 0.07 };
     }
     if (design.style.background === "band") { box.y = H * 0.06; box.h = H - H * 0.06 - m; }
+    box = clampSafe(box, W, H);
 
     var img = getPhoto(design.photo);
     if (img) {
@@ -454,7 +481,7 @@
   }
 
   // תצוגה מקדימה בתוך canvas קיים, בהתאמה לגודל המיכל
-  function renderPreview(canvas, design, maxW, maxH) {
+  function renderPreview(canvas, design, maxW, maxH, opts) {
     var P = S.PRODUCTS[design.product];
     var k = Math.min(maxW / P.w, maxH / P.h);
     var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -464,23 +491,32 @@
     ctx.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
     ctx.clearRect(0, 0, P.w, P.h);
     paint(ctx, design, 0);
+    if (opts && opts.guides) drawGuides(ctx, P, 1 / k);
     canvas.style.borderRadius = P.round ? "50%" : "";
   }
 
-  // קובץ דפוס: 300DPI (או פחות למוצרים גדולים מאוד), עם 3 מ"מ בליד
+  // כמה פיקסלים הדפדפן מסוגל לצייר בבטחה (בטלפונים, ובעיקר באייפון, המגבלה נמוכה)
+  function maxCanvasPixels() {
+    var ua = navigator.userAgent || "";
+    var mobile = /iPhone|iPad|iPod|Android|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+    return mobile ? 16e6 : 64e6;
+  }
+
+  // קובץ דפוס לפי מפרט בית הדפוס: 300DPI עם גלישה מכל צד.
+  // רק מוצר גדול מאוד בטלפון יוצא ברזולוציה נמוכה יותר; אז out.dpi מראה את הערך בפועל.
   function renderPrint(design, opts) {
     opts = opts || {};
     var P = S.PRODUCTS[design.product];
-    var bleed = opts.bleed != null ? opts.bleed : 3;
+    var bleed = opts.bleed != null ? opts.bleed : S.PRINT.bleedMm;
     var Wb = P.w + 2 * bleed, Hb = P.h + 2 * bleed;
-    var maxPx = opts.maxPixels || 24e6;
-    var pxPerMm = Math.min((opts.dpi || 300) / 25.4, Math.sqrt(maxPx / (Wb * Hb)));
+    var maxPx = opts.maxPixels || maxCanvasPixels();
+    var pxPerMm = Math.min((opts.dpi || S.PRINT.dpi) / 25.4, Math.sqrt(maxPx / (Wb * Hb)));
     var cv = document.createElement("canvas");
     cv.width = Math.round(Wb * pxPerMm); cv.height = Math.round(Hb * pxPerMm);
     var ctx = cv.getContext("2d");
     ctx.setTransform(pxPerMm, 0, 0, pxPerMm, bleed * pxPerMm, bleed * pxPerMm);
     paint(ctx, design, bleed);
-    return { canvas: cv, widthMm: Wb, heightMm: Hb, bleed: bleed, dpi: Math.round(pxPerMm * 25.4) };
+    return { canvas: cv, widthMm: Wb, heightMm: Hb, bleed: bleed, safe: S.PRINT.safeMm, dpi: Math.round(pxPerMm * 25.4) };
   }
 
   function fontsReady(design) {
@@ -493,5 +529,5 @@
     ]).catch(function () {});
   }
 
-  window.StudioRender = { renderPreview: renderPreview, renderPrint: renderPrint, fontsReady: fontsReady, loadPhoto: loadPhoto };
+  window.StudioRender = { photoPrintMm: function () { return lastPhotoMm; }, renderPreview: renderPreview, renderPrint: renderPrint, fontsReady: fontsReady, loadPhoto: loadPhoto };
 })();

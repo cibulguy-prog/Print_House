@@ -138,6 +138,23 @@
         <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-flyer"/></svg></span><h3>פוסטרים ותעודות</h3><p>פורמטים גדולים ותעודות הוקרה.</p></article>
         <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><h3>קונספט ועיצוב גרפי</h3><p>מיתוג, לוגו ועיצוב על ידי המעצבים שלנו.</p></article>
       </div>
+      <aside class="print-specs" id="print-specs" aria-labelledby="ps-title">
+          <svg class="ps-diagram" viewBox="0 0 150 190" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="148" height="188" class="ps-bleed"/>
+            <rect x="15" y="15" width="120" height="160" class="ps-trim"/>
+            <rect x="29" y="29" width="92" height="132" class="ps-safe"/>
+            <text x="75" y="84" class="ps-t">טקסט</text><text x="75" y="102" class="ps-t">ומסגרות</text><text x="75" y="120" class="ps-t">כאן</text>
+          </svg>
+          <div>
+            <h3 id="ps-title">שולחים קובץ מוכן לדפוס? כך הוא צריך להגיע</h3>
+            <ul>
+              <li class="k-dpi"><strong>רזולוציה 300 DPI</strong> בגודל ההדפסה בפועל.</li>
+              <li class="k-bleed"><strong>גלישה (בליד) של 3–5 מ"מ מכל צד.</strong> הרקע והתמונות ממשיכים אל מעבר לקו החיתוך, כדי שלא יישאר פס לבן.</li>
+              <li class="k-safe"><strong>שוליים בטוחים של 3–5 מ"מ.</strong> טקסט, לוגו ומסגרות במרחק 3–5 מ"מ לפחות מקו החיתוך, כדי שלא ייחתכו.</li>
+            </ul>
+            <p class="ps-note">לא בטוחים שהקובץ עומד בדרישות? שלחו אותו בכל זאת, ונבדוק אותו לפני ההדפסה. עיצובים מהסטודיו שלנו יוצאים לפי המפרט באופן אוטומטי.</p>
+          </div>
+        </aside>
       <p class="products-note">צריכים משהו שלא מופיע כאן? <a href="#contact">ספרו לנו ונחזור עם הצעת מחיר</a></p>
     </div>
   </section>
@@ -225,7 +242,8 @@
                 <select id="cf-topic" name="topic">
                   <option>הצעת מחיר להדפסה</option><option>עיצוב גרפי</option><option>הזמנות ומוצרים לאירוע</option><option>אחר</option>
                 </select></div>
-              <div class="field full"><label for="cf-msg">הודעה <span class="req" aria-hidden="true">*</span></label><textarea id="cf-msg" name="message" required data-error="נא לכתוב כמה מילים על מה שאתם צריכים" placeholder="לדוגמה: 500 כרטיסי ביקור דו־צדדיים עם למינציה מט"></textarea></div>
+              <div class="field full"><label for="cf-msg">הודעה <span class="req" aria-hidden="true">*</span></label><textarea id="cf-msg" name="message" required data-error="נא לכתוב כמה מילים על מה שאתם צריכים" placeholder="לדוגמה: 500 כרטיסי ביקור דו־צדדיים עם למינציה מט"></textarea>
+                <p class="field-hint">יש לכם קובץ מוכן? אחרי הפנייה נחזור אליכם ותוכלו לשלוח אותו בדוא"ל. בדקו שהוא לפי <a href="#print-specs">מפרט הקבצים לדפוס</a>: 300 DPI, גלישה של 3–5 מ"מ, וטקסט במרחק 3–5 מ"מ מהקצה.</p></div>
               <div class="field full"><label class="check"><input type="checkbox" name="consent" id="cf-consent" required data-error="יש לאשר כדי שנוכל לחזור אליכם"><span>אני מאשר/ת לא.ס. איתם ליצור איתי קשר בנוגע לפנייה זו.</span></label></div>
             </div>
             <button class="btn btn-primary" type="submit" style="margin-top:1.2rem">שליחה</button>
