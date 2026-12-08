@@ -38,7 +38,7 @@
 3. ⚙️ Project Settings ← מסמנים "Show appsscript.json" ← מדביקים את `backend/appsscript.json`.
 4. Project Settings ← Script Properties ← Add:
    - `ANTHROPIC_API_KEY` = המפתח משלב 1
-   - `OWNER_EMAIL` = הכתובת שאליה יגיעו ההזמנות (למשל Miki@as-itam.co.il)
+   - `OWNER_EMAIL` = הכתובת שאליה יגיעו ההזמנות (למשל graphic@asitam.co.il)
 5. בוחרים את הפונקציה `setup` ולוחצים Run. מאשרים את ההרשאות (Drive, Sheets, Gmail, חיבור חיצוני). ביומן יופיעו קישורים לגיליון ולתיקייה שנוצרו.
 6. Deploy ← New deployment ← Web app:
    - Execute as: **Me**

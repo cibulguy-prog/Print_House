@@ -8,7 +8,7 @@
  *
  * הגדרות (Project Settings → Script Properties):
  *   ANTHROPIC_API_KEY  — מפתח API של Anthropic (חובה ל-AI; בלעדיו האתר משתמש במנוע המקומי)
- *   OWNER_EMAIL        — לאן לשלוח הזמנות (ברירת מחדל: Miki@as-itam.co.il)
+ *   OWNER_EMAIL        — לאן לשלוח הזמנות (ברירת מחדל: graphic@asitam.co.il)
  *   AI_DAILY_LIMIT     — מקסימום בקשות AI ביום (ברירת מחדל 400)
  * SHEET_ID ו-FOLDER_ID נוצרים אוטומטית בהפעלה הראשונה של setup().
  *
@@ -16,7 +16,7 @@
  * את כתובת ה-/exec מדביקים ב-assets/js/config.js בשדה API_URL.
  */
 
-var DEFAULT_OWNER = 'Miki@as-itam.co.il';
+var DEFAULT_OWNER = 'graphic@asitam.co.il';
 var BUSINESS = 'א.ס. איתם סחר בע"מ';
 var MODEL = 'claude-opus-5-5';
 
@@ -178,7 +178,7 @@ function order_(d) {
   ];
   var quoteBody = 'שלום ' + c.name + ',\n\nתודה על העיצוב שנשלח (פנייה ' + id + ').\n\nהצעת מחיר עבור ' + o.quantity + ' יח\' ' + o.product + ' (' + o.paper + ', ' + o.finish + '):\n' +
     'מחיר: ₪____ כולל מע"מ\nמועד אספקה: ____\n\nלאישור ההזמנה אפשר להשיב למייל זה או להתקשר 03-9515333.\n\nבברכה,\n' + BUSINESS;
-  var quoteLink = 'mailto:' + encodeURIComponent(c.email) + '?subject=' + encodeURIComponent('הצעת מחיר — פנייה ' + id) + '&body=' + encodeURIComponent(quoteBody);
+  var quoteLink = 'mailto:' + encodeURIComponent(c.email) + '?subject=' + encodeURIComponent('הצעת מחיר — ' + orderSubject_(id, c.name)) + '&body=' + encodeURIComponent(quoteBody);
 
   var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;color:#1d2033">' +
     '<h2 style="color:#14183a">הזמנה חדשה מסטודיו האירועים — ' + esc_(id) + '</h2>' +
@@ -192,7 +192,7 @@ function order_(d) {
 
   var opts = { htmlBody: html, replyTo: c.email, name: 'סטודיו האירועים — האתר', attachments: [pdf, design] };
   if (preview) opts.inlineImages = { preview: preview };
-  MailApp.sendEmail(owner, 'הזמנה חדשה ' + id + ': ' + o.product + ' ל' + o.event + ' · ' + c.name + ' · ' + o.quantity + ' יח\'', stripHtml_(html), opts);
+  MailApp.sendEmail(owner, orderSubject_(id, c.name), stripHtml_(html), opts);
 
   try {
     var custHtml = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;color:#1d2033">' +
@@ -203,7 +203,7 @@ function order_(d) {
       '<p>' + BUSINESS + ' · 03-9515333 · אליהו איתן 3, ראשון לציון</p></div>';
     var copts = { htmlBody: custHtml, replyTo: owner, name: BUSINESS };
     if (preview) copts.inlineImages = { preview: preview };
-    MailApp.sendEmail(c.email, 'קיבלנו את העיצוב שלכם — פנייה ' + id, stripHtml_(custHtml), copts);
+    MailApp.sendEmail(c.email, orderSubject_(id, c.name), stripHtml_(custHtml), copts);
   } catch (err) { console.warn('customer mail failed: ' + err); }
 
   return { ok: true, orderId: id };
@@ -252,16 +252,21 @@ function getFolder_() {
   return f;
 }
 
+// מספר הזמנה רץ בן 6 ספרות: 100001, 100002 ...
 function nextOrderId_() {
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     var props = PropertiesService.getScriptProperties();
-    var day = Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyMMdd');
-    var last = props.getProperty('LAST_ORDER') || '';
-    var n = last.indexOf(day + ':') === 0 ? Number(last.split(':')[1]) + 1 : 1;
-    props.setProperty('LAST_ORDER', day + ':' + n);
-    return 'AS-' + day + '-' + ('0' + n).slice(-2);
+    var n = Number(props.getProperty('ORDER_SEQ') || 100000) + 1;
+    props.setProperty('ORDER_SEQ', String(n));
+    return String(n);
   } finally { lock.releaseLock(); }
+}
+
+// נושא המייל: "הזמנה מאתר מס' 100023 · שם הלקוח"
+function orderSubject_(id, name) {
+  var nm = clean_(name || '', 60);
+  return 'הזמנה מאתר מס\' ' + id + (nm ? ' · ' + nm : '');
 }
 
 function rateLimit_(kind, perDay) {
