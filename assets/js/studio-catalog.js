@@ -179,8 +179,12 @@
     return {};
   }
 
+  // מפרט קבצים לדפוס של בית הדפוס: 300DPI, גלישה (בליד) של 3–5 מ"מ מכל צד,
+  // וטקסט ומסגרות במרחק 3–5 מ"מ לפחות מקו החיתוך. הסטודיו עובד לפי הערכים המחמירים.
+  var PRINT = { dpi: 300, bleedMm: 3, safeMm: 5 };
+
   window.STUDIO = {
-    EVENTS: EVENTS, PRODUCTS: PRODUCTS, PALETTES: PALETTES, FONTS: FONTS, BACKGROUNDS: BACKGROUNDS,
+    PRINT: PRINT, EVENTS: EVENTS, PRODUCTS: PRODUCTS, PALETTES: PALETTES, FONTS: FONTS, BACKGROUNDS: BACKGROUNDS,
     FRAMES: FRAMES, ORNAMENTS: ORNAMENTS, TEMPLATES: TEMPLATES, EVENT_TEMPLATES: EVENT_TEMPLATES,
     PAPERS: PAPERS, FINISHES: FINISHES, defaultTexts: defaultTexts,
   };

@@ -173,7 +173,8 @@ function order_(d) {
     ['מספר פנייה', id], ['לקוח', c.name], ['טלפון', c.phone], ['דוא"ל', c.email], ['אירוע', o.event], ['מוצר', o.product + ' · ' + o.size],
     ['כמות', o.quantity], ['נייר', o.paper], ['גימור', o.finish], ['דו־צדדי', o.doubleSided ? 'כן' : 'לא'], ['תאריך האירוע', o.eventDate || '—'],
     ['נדרש עד', o.needBy || '—'], ['איסוף/משלוח', (o.delivery || '') + (o.address ? ' · ' + o.address : '')], ['הערות', o.notes || '—'],
-    ['קובץ', 'PDF ‏' + o.dpi + 'DPI, כולל ' + o.bleedMm + ' מ"מ בליד'],
+    ['קובץ', 'PDF ‏' + o.dpi + 'DPI, כולל ' + o.bleedMm + ' מ"מ גלישה מכל צד' + (o.safeMm ? ', טקסט ומסגרות ' + o.safeMm + ' מ"מ לפחות מהקצה' : '') +
+      (Number(o.dpi) < 300 ? ' · פחות מ-300DPI: לקובץ מלא פתחו את design.json בסטודיו במחשב והורידו קובץ דפוס' : '')],
   ];
   var quoteBody = 'שלום ' + c.name + ',\n\nתודה על העיצוב שנשלח (פנייה ' + id + ').\n\nהצעת מחיר עבור ' + o.quantity + ' יח\' ' + o.product + ' (' + o.paper + ', ' + o.finish + '):\n' +
     'מחיר: ₪____ כולל מע"מ\nמועד אספקה: ____\n\nלאישור ההזמנה אפשר להשיב למייל זה או להתקשר 03-9515333.\n\nבברכה,\n' + BUSINESS;

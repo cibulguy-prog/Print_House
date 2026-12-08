@@ -120,8 +120,9 @@
       var maxW = Math.min(stage.clientWidth - 48, 520), maxH = Math.min(window.innerHeight * 0.68, 640);
       if (maxW < 100) maxW = 300;
       var d = design();
-      R.fontsReady(d).then(function () { return R.loadPhoto(d.photo); }).then(function () {
-        R.renderPreview($("preview"), d, maxW, maxH);
+      R.fontsReady(d).then(function () { return R.loadPhoto(d.photo); }).then(function (img) {
+        R.renderPreview($("preview"), d, maxW, maxH, { guides: state.guides !== false });
+        checkPhotoQuality(img);
         var P = S.PRODUCTS[state.product];
         $("preview-meta").textContent = P.name + " · " + P.desc + " · " + (S.TEMPLATES[state.style.template] ? S.TEMPLATES[state.style.template].name : "עיצוב אישי");
         $("preview").setAttribute("aria-label", "תצוגה מקדימה: " + P.name + ". " + Object.values(state.texts).join(". "));
@@ -283,16 +284,29 @@
   }
 
   // ---------- photo ----------
+  // בודקים שלתמונה יש מספיק פיקסלים ל-300DPI בגודל שבו היא מודפסת
+  function checkPhotoQuality(img) {
+    var msg = $("photo-quality"), mm = R.photoPrintMm();
+    if (!img || !mm) { msg.hidden = true; return; }
+    var dpi = Math.round(25.4 * Math.min(img.naturalWidth / mm.w, img.naturalHeight / mm.h));
+    var ok = dpi >= S.PRINT.dpi;
+    msg.hidden = false;
+    msg.className = "photo-quality " + (ok ? "ok" : "low");
+    msg.textContent = ok
+      ? "רזולוציית התמונה מתאימה להדפסה (" + Math.min(dpi, 999) + " DPI בגודל ההדפסה)."
+      : "שימו לב: התמונה ברזולוציה נמוכה להדפסה (כ-" + dpi + " DPI, נדרש " + S.PRINT.dpi + "). היא עלולה לצאת מטושטשת. מומלץ להעלות את התמונה המקורית מהמצלמה או מהטלפון, ולא צילום מסך או תמונה מוואטסאפ.";
+  }
   $("photo-input").addEventListener("change", function () {
     var f = this.files && this.files[0]; if (!f) return;
     var reader = new FileReader();
     reader.onload = function () {
       var im = new Image();
       im.onload = function () {
-        var max = 2000, k = Math.min(1, max / Math.max(im.width, im.height));
+        // שומרים עד 4000 פיקסלים: מספיק ל-300DPI בכל גודל תמונה במוצרים הקטנים
+        var max = 4000, k = Math.min(1, max / Math.max(im.width, im.height));
         var cv = document.createElement("canvas"); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
         cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
-        state.photo = cv.toDataURL("image/jpeg", 0.9);
+        state.photo = cv.toDataURL("image/jpeg", 0.92);
         $("photo-remove").hidden = false;
         redraw();
       };
@@ -365,8 +379,13 @@
   });
   function buildPdf(d) {
     return R.fontsReady(d).then(function () { return R.loadPhoto(d.photo); }).then(function () {
-      var out = R.renderPrint(d, { dpi: 300, bleed: 3 });
+      // לפי מפרט בית הדפוס: 300DPI עם גלישה מכל צד (S.PRINT)
+      var out = R.renderPrint(d);
       var jpg = out.canvas.toDataURL("image/jpeg", 0.95);
+      if (jpg.length < 100) { // הדפדפן לא הצליח לצייר בגודל הזה: מנסים קטן יותר
+        out = R.renderPrint(d, { maxPixels: 16e6 });
+        jpg = out.canvas.toDataURL("image/jpeg", 0.95);
+      }
       var JsPDF = window.jspdf && window.jspdf.jsPDF;
       if (!JsPDF) throw new Error("jspdf");
       var pdf = new JsPDF({ orientation: out.widthMm > out.heightMm ? "l" : "p", unit: "mm", format: [out.widthMm, out.heightMm], compress: true });
@@ -378,6 +397,11 @@
   }
   $("dl-print").addEventListener("click", function () {
     buildPdf(design()).then(function (r) { r.pdf.save("asitam-" + state.product + "-print.pdf"); });
+  });
+  $("guides").addEventListener("click", function () {
+    state.guides = state.guides === false;
+    this.setAttribute("aria-pressed", String(state.guides));
+    redraw();
   });
   if (/[?&]owner=1/.test(location.search)) { state.owner = true; $("dl-print").hidden = false; }
   $("owner-file").addEventListener("change", function () {
@@ -450,7 +474,7 @@
           event: S.EVENTS[state.event].name, product: P.name, size: P.desc, sizeMm: P.w + "×" + P.h,
           quantity: fd.quantity, paper: fd.paper, finish: fd.finish, doubleSided: fd.doubleSided,
           eventDate: fd.eventDate, needBy: fd.needBy, delivery: fd.delivery, address: fd.address || "", notes: fd.notes || "",
-          dpi: r.out.dpi, bleedMm: r.out.bleed, texts: state.texts,
+          dpi: r.out.dpi, bleedMm: r.out.bleed, safeMm: r.out.safe, texts: state.texts,
         },
         files: {
           pdf: blobToB64(pdfDataUri.replace(/^data:application\/pdf;filename=[^;]+;/, "data:application/pdf;")),
