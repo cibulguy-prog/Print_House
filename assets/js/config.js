@@ -6,7 +6,7 @@
  *   והזמנות לא נשלחות (מוצגת הודעה מתאימה).
  */
 window.SITE_CONFIG = {
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbySOw9x85R7kOUmLTpt6rHyG9BFUApDJ1yluHeneQz3g3cw8p3B9tUaujhC1Ivx1PZf/exec",
 
   business: {
     name: "א.ס. איתם סחר בע\"מ",
