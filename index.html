@@ -76,6 +76,7 @@
     <nav id="main-nav" class="main-nav" aria-label="ניווט ראשי">
       <ul>
         <li><a href="#products">מוצרים</a></li>
+        <li><a href="#catalog">קטלוג</a></li>
         <li><a class="nav-ai" href="#events"><svg aria-hidden="true"><use href="#i-spark"/></svg>עיצוב לאירועים</a></li>
         <li><a href="#about">מי אנחנו</a></li>
         <li><a href="#contact">צור קשר</a></li>
@@ -91,7 +92,7 @@
 
 <main id="main">
   <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero has-bg bg-hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-text">
         <span class="eyebrow">בית דפוס בראשון לציון · מאז 1995</span>
@@ -113,7 +114,7 @@
   <nav class="chapters" aria-label="מה תמצאו באתר">
     <div class="container">
       <ol class="toc">
-        <li><a class="toc-card" href="#products"><span class="ti"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h2>מוצרי דפוס</h2><p>כרטיסי ביקור, ניירת משרדית, פליירים, מגנטים, קטלוגים ולוחות שנה.</p><span class="go">לכל המוצרים<svg aria-hidden="true"><use href="#i-down"/></svg></span></a></li>
+        <li><a class="toc-card" href="#products"><span class="ti"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h2>מוצרים ושירותים</h2><p>ניירת משרדית, שיווק ודיוור, מדבקות, ספרים וקטלוגים, מתנות ואריזות.</p><span class="go">לכל המוצרים<svg aria-hidden="true"><use href="#i-down"/></svg></span></a></li>
         <li><a class="toc-card" href="#events"><span class="ti"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><h2>עיצוב אישי לאירועים</h2><p>הזמנות, תפריטים ומגנטים לאירוע. מעצבים לבד בעזרת AI, ואנחנו מדפיסים.</p><span class="go">איך זה עובד<svg aria-hidden="true"><use href="#i-down"/></svg></span></a></li>
         <li><a class="toc-card" href="#contact"><span class="ti"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><h2>מי אנחנו וצור קשר</h2><p>בית דפוס משפחתי בראשון לציון. שעות פעילות, טלפון ופנייה מהירה.</p><span class="go">לפרטים<svg aria-hidden="true"><use href="#i-down"/></svg></span></a></li>
       </ol>
@@ -124,19 +125,75 @@
   <section id="products" class="section" aria-labelledby="products-title">
     <div class="container">
       <div class="section-head center reveal">
-        <span class="eyebrow">מוצרי דפוס</span>
+        <span class="eyebrow">מוצרים ושירותים</span>
         <h2 id="products-title">כל מה שהעסק שלכם צריך להדפיס</h2>
-        <p class="lead">עבודה קטנה ודחופה או הפקה גדולה, אנחנו מלווים מהרעיון, דרך העיצוב ועד המוצר המוגמר.</p>
+        <p class="lead">עבודה קטנה ודחופה או הפקה גדולה, אנחנו מלווים מהרעיון, דרך העיצוב ועד המוצר המוגמר. התמונות הן עבודות אמיתיות שהדפסנו.</p>
       </div>
-      <div class="products-grid">
-        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-card"/></svg></span><h3>כרטיסי ביקור</h3><p>מגוון ניירות, למינציה וגימורים מיוחדים.</p></article>
-        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-envelope"/></svg></span><h3>ניירת משרדית</h3><p>נייר מכתבים, מעטפות, טפסים ופנקסים.</p></article>
-        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-flyer"/></svg></span><h3>פליירים ודיוור ישיר</h3><p>כולל הדפסת נתונים משתנים.</p></article>
-        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-sticker"/></svg></span><h3>מגנטים ומדבקות</h3><p>בכל צורה וגודל, לעסקים ולאירועים.</p></article>
-        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3>חוברות וקטלוגים</h3><p>בכריכה רכה, קשה או ספירלה.</p></article>
-        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><h3>לוחות שנה ומחברות</h3><p>שולחניים, מגנטיים וקיר, עם הלוגו שלכם.</p></article>
-        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-flyer"/></svg></span><h3>פוסטרים ותעודות</h3><p>פורמטים גדולים ותעודות הוקרה.</p></article>
-        <article class="product reveal"><span class="pi"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><h3>קונספט ועיצוב גרפי</h3><p>מיתוג, לוגו ועיצוב על ידי המעצבים שלנו.</p></article>
+      <div class="cat-grid">
+        <section class="cat-card reveal" aria-labelledby="cat-office">
+          <header class="cat-head"><h3 id="cat-office">ניירת משרדית ומיתוג</h3><p>הדברים שהלקוחות שלכם מחזיקים ביד.</p></header>
+          <ul class="item-list">
+            <li><span class="it-thumb it-icon"><svg aria-hidden="true"><use href="#i-card"/></svg></span><span class="it-text"><strong>כרטיסי ביקור</strong><span>מגוון ניירות, למינציה וגימורים מיוחדים.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/folder-special.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>פולדרים ממותגים</strong><span>פולדר בגימור יוקרתי עם כיס למסמכים.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/folders-embossed.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>פולדרים עם לוגו מובלט</strong><span>הבלטה ולמינציה מט שנותנות מראה יוקרתי.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/receipt-book.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>פנקסי קבלה וטפסים</strong><span>פנקסים ממוספרים, בעותק אחד או בכמה עותקים.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/reg-envelope.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>מעטפות ממותגות</strong><span>מעטפות עם לוגו, חלון כתובת והדפסה בצבע.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/certificate.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>תעודות עם הדפס זהב</strong><span>תעודות הסמכה והוקרה עם הטבעה מוזהבת.</span></span></li>
+          </ul>
+          <a class="cat-more" href="#catalog" data-cat-link="office">לדוגמאות בקטלוג</a>
+        </section>
+        <section class="cat-card reveal" aria-labelledby="cat-marketing">
+          <header class="cat-head"><h3 id="cat-marketing">שיווק ודיוור</h3><p>חומרים שמביאים לקוחות חדשים.</p></header>
+          <ul class="item-list">
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/folder.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>פליירים ופולדרים פרסומיים</strong><span>הדפסה איכותית בצבעים חיים, בכל גודל.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/reg-envelope-inside.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>דיוור ישיר</strong><span>מעטפיות רישום ודברי דואר, כולל נתונים משתנים.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/magnetic-calendar.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>לוחות שנה מגנטיים</strong><span>לוח שנה למקרר עם הלוגו שלכם, כל השנה מול העיניים.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/magnet.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>מגנטים בחיתוך צורני</strong><span>מגנט בכל צורה, לא רק מלבן.</span></span></li>
+          </ul>
+          <a class="cat-more" href="#catalog" data-cat-link="marketing">לדוגמאות בקטלוג</a>
+        </section>
+        <section class="cat-card reveal" aria-labelledby="cat-stickers">
+          <header class="cat-head"><h3 id="cat-stickers">מדבקות</h3><p>לאריזות, למוצרים ולרכב.</p></header>
+          <ul class="item-list">
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/sticker-sheet-6.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>דפי מדבקות עגולות</strong><span>בקטרים של 4, 5 ו-6 ס"מ, על דף נוח לקילוף.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/sticker-clear.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>מדבקות שקופות</strong><span>הדפסה על חומר שקוף, לזכוכית ולאריזות.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/packaging-stickers.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>מדבקות לאריזות</strong><span>פסי מדבקה ממותגים לסגירת אריזות ושקיות.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/car-stickers.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>מדבקות לרכב</strong><span>מדבקות עמידות לחלון ולפגוש.</span></span></li>
+          </ul>
+          <a class="cat-more" href="#catalog" data-cat-link="stickers">לדוגמאות בקטלוג</a>
+        </section>
+        <section class="cat-card reveal" aria-labelledby="cat-books">
+          <header class="cat-head"><h3 id="cat-books">ספרים, קטלוגים ויומנים</h3><p>הפקות מודפסות מכריכה לכריכה.</p></header>
+          <ul class="item-list">
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/catalog.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>קטלוגים</strong><span>קטלוג מוצרים בעיצוב נקי, בכל היקף.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/cookbook-cover.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>ספרים בכריכה קשה</strong><span>ספרי בישול, ספרי זיכרון וספרי מתנה.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/diary.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>יומנים ממותגים</strong><span>יומן שנתי עם כריכה אישית וכריכת ספירלה.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/coloring-book.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>חוברות צביעה ופעילות</strong><span>חוברות לילדים, ללקוחות ולאירועים.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/bookmarks.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>סימניות לספרים</strong><span>סימניות ממותגות, מתנה קטנה שנשארת בספר.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/calendars.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>לוחות שנה שולחניים</strong><span>לוחות שנה ופנקסים ממותגים ללקוחות.</span></span></li>
+          </ul>
+          <a class="cat-more" href="#catalog" data-cat-link="books">לדוגמאות בקטלוג</a>
+        </section>
+        <section class="cat-card reveal" aria-labelledby="cat-gifts">
+          <header class="cat-head"><h3 id="cat-gifts">מתנות, ברכות ואריזות</h3><p>הפרטים הקטנים שעושים רושם.</p></header>
+          <ul class="item-list">
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/giftcard-2.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>גיפט קארד ומעטפית</strong><span>כרטיס מתנה במעטפית מעוצבת עם סרט.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/giftcard.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>כרטיסי ברכה לחגים</strong><span>ברכות לראש השנה ולחגים, ללקוחות ולעובדים.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/coaster.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>תחתיות לכוסות</strong><span>תחתיות עגולות ממותגות לאירועים ולמסעדות.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/bottle-hanger.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>תליונים לבקבוקי יין</strong><span>תלי ברכה לבקבוק, לאירועים ולמתנות ללקוחות.</span></span></li>
+            <li><span class="it-thumb"><img class="" src="assets/img/products/thumb/bottle-box.webp" width="200" height="200" alt="" loading="lazy" decoding="async"></span><span class="it-text"><strong>אריזות קרטון למוצרים</strong><span>קופסאות בחיתוך מדויק, מוכנות לקיפול.</span></span></li>
+          </ul>
+          <a class="cat-more" href="#catalog" data-cat-link="gifts">לדוגמאות בקטלוג</a>
+        </section>
+        <section class="cat-card cat-services reveal" aria-labelledby="cat-services">
+          <header class="cat-head"><h3 id="cat-services">שירותים</h3><p>מהרעיון ועד הקובץ המוכן.</p></header>
+          <ul class="item-list">
+            <li><span class="it-thumb it-icon"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><span class="it-text"><strong><a href="#contact">קונספט ועיצוב גרפי</a></strong><span>מיתוג, לוגו ועיצוב על ידי המעצבים שלנו.</span></span></li>
+            <li><span class="it-thumb it-icon"><svg aria-hidden="true"><use href="#i-flyer"/></svg></span><span class="it-text"><strong><a href="#contact">הדפסת נתונים משתנים</a></strong><span>שם, כתובת או מספר שונים בכל עותק.</span></span></li>
+            <li><span class="it-thumb it-icon"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="it-text"><strong><a href="events.html">עיצוב לאירועים עם AI</a></strong><span>הזמנות, תפריטים ומגנטים לאירוע.</span></span></li>
+            <li><span class="it-thumb it-icon"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="it-text"><strong><a href="#print-specs">בדיקת קבצים לפני הדפסה</a></strong><span>נבדוק שהקובץ שלכם מוכן לדפוס.</span></span></li>
+          </ul>
+        </section>
       </div>
       <aside class="print-specs" id="print-specs" aria-labelledby="ps-title">
           <svg class="ps-diagram" viewBox="0 0 150 190" aria-hidden="true" focusable="false">
@@ -156,6 +213,69 @@
           </div>
         </aside>
       <p class="products-note">צריכים משהו שלא מופיע כאן? <a href="#contact">ספרו לנו ונחזור עם הצעת מחיר</a></p>
+    </div>
+  </section>
+
+  <!-- קטלוג -->
+  <section id="catalog" class="section section-tint" aria-labelledby="catalog-title">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">קטלוג עבודות</span>
+        <h2 id="catalog-title">מהעבודות שיצאו מבית הדפוס</h2>
+        <p class="lead">צילומים של מוצרים שהדפסנו ללקוחות. לחצו על תמונה כדי לראות אותה בגדול.</p>
+      </div>
+      <div class="cat-filter" role="group" aria-label="סינון הקטלוג לפי קטגוריה">
+        <button type="button" class="cf-btn" data-filter="all" aria-pressed="true">הכל</button>
+        <button type="button" class="cf-btn" data-filter="office" aria-pressed="false">ניירת משרדית ומיתוג</button>
+        <button type="button" class="cf-btn" data-filter="marketing" aria-pressed="false">שיווק ודיוור</button>
+        <button type="button" class="cf-btn" data-filter="stickers" aria-pressed="false">מדבקות</button>
+        <button type="button" class="cf-btn" data-filter="books" aria-pressed="false">ספרים, קטלוגים ויומנים</button>
+        <button type="button" class="cf-btn" data-filter="gifts" aria-pressed="false">מתנות, ברכות ואריזות</button>
+      </div>
+      <ul class="gallery" data-gallery>
+        <li data-cat="office"><a class="g-item" href="assets/img/products/large/folder-special.webp" data-w="862" data-h="1400" data-caption="פולדרים ממותגים"><img class="" src="assets/img/products/tile/folder-special.webp" width="560" height="560" alt="פולדר שחור ממותג בהדפסה עדינה" loading="lazy" decoding="async"><span class="g-cap">פולדרים ממותגים</span></a></li>
+        <li data-cat="office"><a class="g-item" href="assets/img/products/large/folders-embossed.webp" data-w="1400" data-h="1158" data-caption="פולדרים עם לוגו מובלט"><img class="" src="assets/img/products/tile/folders-embossed.webp" width="560" height="560" alt="פולדרים ממותגים עם לוגו מובלט" loading="lazy" decoding="async"><span class="g-cap">פולדרים עם לוגו מובלט</span></a></li>
+        <li data-cat="office"><a class="g-item" href="assets/img/products/large/receipt-book.webp" data-w="1377" data-h="856" data-caption="פנקסי קבלה וטפסים"><img class="" src="assets/img/products/tile/receipt-book.webp" width="560" height="560" alt="פנקס קבלות פתוח" loading="lazy" decoding="async"><span class="g-cap">פנקסי קבלה וטפסים</span></a></li>
+        <li data-cat="office"><a class="g-item" href="assets/img/products/large/reg-envelope.webp" data-w="1254" data-h="632" data-caption="מעטפות ממותגות"><img class="" src="assets/img/products/tile/reg-envelope.webp" width="560" height="560" alt="מעטפה ממותגת עם איור צבעוני" loading="lazy" decoding="async"><span class="g-cap">מעטפות ממותגות</span></a></li>
+        <li data-cat="office"><a class="g-item" href="assets/img/products/large/certificate.webp" data-w="1020" data-h="1400" data-caption="תעודות עם הדפס זהב"><img class="" src="assets/img/products/tile/certificate.webp" width="560" height="560" alt="תעודת הסמכה עם חותם זהב" loading="lazy" decoding="async"><span class="g-cap">תעודות עם הדפס זהב</span></a></li>
+        <li data-cat="marketing"><a class="g-item" href="assets/img/products/large/folder.webp" data-w="1050" data-h="1400" data-caption="פליירים ופולדרים פרסומיים"><img class="" src="assets/img/products/tile/folder.webp" width="560" height="560" alt="פולדר פרסומי בהדפסה צבעונית" loading="lazy" decoding="async"><span class="g-cap">פליירים ופולדרים פרסומיים</span></a></li>
+        <li data-cat="marketing"><a class="g-item" href="assets/img/products/large/reg-envelope-inside.webp" data-w="1287" data-h="1400" data-caption="דיוור ישיר"><img class="" src="assets/img/products/tile/reg-envelope-inside.webp" width="560" height="560" alt="מעטפית רישום פתוחה עם מכתב להורים" loading="lazy" decoding="async"><span class="g-cap">דיוור ישיר</span></a></li>
+        <li data-cat="marketing"><a class="g-item" href="assets/img/products/large/magnetic-calendar.webp" data-w="735" data-h="1142" data-caption="לוחות שנה מגנטיים"><img class="" src="assets/img/products/tile/magnetic-calendar.webp" width="560" height="560" alt="לוח שנה מגנטי ממותג" loading="lazy" decoding="async"><span class="g-cap">לוחות שנה מגנטיים</span></a></li>
+        <li data-cat="marketing"><a class="g-item" href="assets/img/products/large/magnet.webp" data-w="1010" data-h="1305" data-caption="מגנטים בחיתוך צורני"><img class="" src="assets/img/products/tile/magnet.webp" width="560" height="560" alt="מגנט בצורת סרט ורוד" loading="lazy" decoding="async"><span class="g-cap">מגנטים בחיתוך צורני</span></a></li>
+        <li data-cat="marketing"><a class="g-item" href="assets/img/products/large/reg-envelope-front.webp" data-w="1246" data-h="1400" data-caption="מעטפית רישום, חזית"><img class="" src="assets/img/products/tile/reg-envelope-front.webp" width="560" height="560" alt="מעטפית רישום, חזית" loading="lazy" decoding="async"><span class="g-cap">מעטפית רישום, חזית</span></a></li>
+        <li data-cat="stickers"><a class="g-item" href="assets/img/products/large/sticker-sheet-6.webp" data-w="1240" data-h="1326" data-caption="דפי מדבקות עגולות"><img class="" src="assets/img/products/tile/sticker-sheet-6.webp" width="560" height="560" alt="דף מדבקות עגולות עם לוגו" loading="lazy" decoding="async"><span class="g-cap">דפי מדבקות עגולות</span></a></li>
+        <li data-cat="stickers"><a class="g-item" href="assets/img/products/large/sticker-clear.webp" data-w="1040" data-h="1265" data-caption="מדבקות שקופות"><img class="" src="assets/img/products/tile/sticker-clear.webp" width="560" height="560" alt="דף מדבקות שקופות" loading="lazy" decoding="async"><span class="g-cap">מדבקות שקופות</span></a></li>
+        <li data-cat="stickers"><a class="g-item" href="assets/img/products/large/packaging-stickers.webp" data-w="1393" data-h="490" data-caption="מדבקות לאריזות"><img class="" src="assets/img/products/tile/packaging-stickers.webp" width="560" height="560" alt="פס מדבקה ממותג לאריזות" loading="lazy" decoding="async"><span class="g-cap">מדבקות לאריזות</span></a></li>
+        <li data-cat="stickers"><a class="g-item" href="assets/img/products/large/car-stickers.webp" data-w="949" data-h="347" data-caption="מדבקות לרכב"><img class="" src="assets/img/products/tile/car-stickers.webp" width="560" height="560" alt="מדבקת רכב עם דגל ישראל" loading="lazy" decoding="async"><span class="g-cap">מדבקות לרכב</span></a></li>
+        <li data-cat="stickers"><a class="g-item" href="assets/img/products/large/sticker-sheet.webp" data-w="856" data-h="1265" data-caption="מדבקות עגולות 5 ס"מ"><img class="" src="assets/img/products/tile/sticker-sheet.webp" width="560" height="560" alt="מדבקות עגולות 5 ס"מ" loading="lazy" decoding="async"><span class="g-cap">מדבקות עגולות 5 ס"מ</span></a></li>
+        <li data-cat="books"><a class="g-item" href="assets/img/products/large/catalog.webp" data-w="1400" data-h="766" data-caption="קטלוגים"><img class="" src="assets/img/products/tile/catalog.webp" width="560" height="560" alt="קטלוג מוצרים פתוח" loading="lazy" decoding="async"><span class="g-cap">קטלוגים</span></a></li>
+        <li data-cat="books"><a class="g-item" href="assets/img/products/large/cookbook-cover.webp" data-w="1009" data-h="1400" data-caption="ספרים בכריכה קשה"><img class="" src="assets/img/products/tile/cookbook-cover.webp" width="560" height="560" alt="ספר בישול בכריכה קשה" loading="lazy" decoding="async"><span class="g-cap">ספרים בכריכה קשה</span></a></li>
+        <li data-cat="books"><a class="g-item" href="assets/img/products/large/diary.webp" data-w="1071" data-h="1387" data-caption="יומנים ממותגים"><img class="" src="assets/img/products/tile/diary.webp" width="560" height="560" alt="יומן ממותג עם כריכה צבעונית" loading="lazy" decoding="async"><span class="g-cap">יומנים ממותגים</span></a></li>
+        <li data-cat="books"><a class="g-item" href="assets/img/products/large/coloring-book.webp" data-w="1362" data-h="1020" data-caption="חוברות צביעה ופעילות"><img class="" src="assets/img/products/tile/coloring-book.webp" width="560" height="560" alt="חוברת צביעה ממותגת" loading="lazy" decoding="async"><span class="g-cap">חוברות צביעה ופעילות</span></a></li>
+        <li data-cat="books"><a class="g-item" href="assets/img/products/large/bookmarks.webp" data-w="1209" data-h="653" data-caption="סימניות לספרים"><img class="" src="assets/img/products/tile/bookmarks.webp" width="560" height="560" alt="סימניות ממותגות לספרים" loading="lazy" decoding="async"><span class="g-cap">סימניות לספרים</span></a></li>
+        <li data-cat="books"><a class="g-item" href="assets/img/products/large/calendars.webp" data-w="1053" data-h="1400" data-caption="לוחות שנה שולחניים"><img class="" src="assets/img/products/tile/calendars.webp" width="560" height="560" alt="לוחות שנה שולחניים ממותגים" loading="lazy" decoding="async"><span class="g-cap">לוחות שנה שולחניים</span></a></li>
+        <li data-cat="books"><a class="g-item" href="assets/img/products/large/cookbook.webp" data-w="1400" data-h="1390" data-caption="ספר בישול, דפי פנים"><img class="" src="assets/img/products/tile/cookbook.webp" width="560" height="560" alt="ספר בישול, דפי פנים" loading="lazy" decoding="async"><span class="g-cap">ספר בישול, דפי פנים</span></a></li>
+        <li data-cat="books"><a class="g-item" href="assets/img/products/large/diary-pages.webp" data-w="1400" data-h="990" data-caption="דפי יומן"><img class="" src="assets/img/products/tile/diary-pages.webp" width="560" height="560" alt="דפי יומן" loading="lazy" decoding="async"><span class="g-cap">דפי יומן</span></a></li>
+        <li data-cat="books"><a class="g-item" href="assets/img/products/large/coloring-inside.webp" data-w="1400" data-h="638" data-caption="חוברת צביעה, דפי פנים"><img class="" src="assets/img/products/tile/coloring-inside.webp" width="560" height="560" alt="חוברת צביעה, דפי פנים" loading="lazy" decoding="async"><span class="g-cap">חוברת צביעה, דפי פנים</span></a></li>
+        <li data-cat="books"><a class="g-item" href="assets/img/products/large/notebooks.webp" data-w="1170" data-h="873" data-caption="חוברות ומחברת ספירלה"><img class="" src="assets/img/products/tile/notebooks.webp" width="560" height="560" alt="חוברות ומחברת ספירלה" loading="lazy" decoding="async"><span class="g-cap">חוברות ומחברת ספירלה</span></a></li>
+        <li data-cat="gifts"><a class="g-item" href="assets/img/products/large/giftcard-2.webp" data-w="1133" data-h="1305" data-caption="גיפט קארד ומעטפית"><img class="" src="assets/img/products/tile/giftcard-2.webp" width="560" height="560" alt="גיפט קארד שחור עם מעטפית" loading="lazy" decoding="async"><span class="g-cap">גיפט קארד ומעטפית</span></a></li>
+        <li data-cat="gifts"><a class="g-item" href="assets/img/products/large/giftcard.webp" data-w="1041" data-h="1264" data-caption="כרטיסי ברכה לחגים"><img class="" src="assets/img/products/tile/giftcard.webp" width="560" height="560" alt="כרטיס ברכה לראש השנה ומעטפה" loading="lazy" decoding="async"><span class="g-cap">כרטיסי ברכה לחגים</span></a></li>
+        <li data-cat="gifts"><a class="g-item" href="assets/img/products/large/coaster.webp" data-w="734" data-h="735" data-caption="תחתיות לכוסות"><img class="" src="assets/img/products/tile/coaster.webp" width="560" height="560" alt="תחתית כוס עגולה ממותגת" loading="lazy" decoding="async"><span class="g-cap">תחתיות לכוסות</span></a></li>
+        <li data-cat="gifts"><a class="g-item" href="assets/img/products/large/bottle-hanger.webp" data-w="581" data-h="898" data-caption="תליונים לבקבוקי יין"><img class="" src="assets/img/products/tile/bottle-hanger.webp" width="560" height="560" alt="תליון ברכה ירוק לבקבוק יין" loading="lazy" decoding="async"><span class="g-cap">תליונים לבקבוקי יין</span></a></li>
+        <li data-cat="gifts"><a class="g-item" href="assets/img/products/large/bottle-box.webp" data-w="1071" data-h="1224" data-caption="אריזות קרטון למוצרים"><img class="" src="assets/img/products/tile/bottle-box.webp" width="560" height="560" alt="אריזת קרטון פרוסה לבקבוקון" loading="lazy" decoding="async"><span class="g-cap">אריזות קרטון למוצרים</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- מהרעיון ועד המוצר המוגמר -->
+  <section class="photo-band" aria-labelledby="band-title">
+    <div class="container">
+      <div class="band-card reveal">
+        <span class="eyebrow">הכל מודפס אצלנו</span>
+        <h2 id="band-title">מהרעיון ועד המוצר המוגמר</h2>
+        <p>עיצוב, הדפסה, חיתוך וכריכה תחת קורת גג אחת בראשון לציון. שלחו רעיון או קובץ, ונחזור אליכם עם הצעת מחיר.</p>
+        <a class="btn btn-primary" href="#contact">לקבלת הצעת מחיר</a>
+      </div>
     </div>
   </section>
 
@@ -201,7 +321,7 @@
   </section>
 
   <!-- צור קשר -->
-  <section id="contact" class="section section-tint" aria-labelledby="contact-title">
+  <section id="contact" class="section has-bg bg-contact" aria-labelledby="contact-title">
     <div class="container">
       <div class="section-head center reveal">
         <span class="eyebrow">צור קשר</span>
@@ -262,7 +382,7 @@
         <a class="brand" href="index.html"><img src="assets/img/logo-mark.svg" alt="" width="46" height="46"><span><span class="brand-name">א.ס. איתם סחר בע"מ</span><span class="brand-sub">גוונים חדשים לעסק שלך</span></span></a>
         <p style="margin-top:1rem">בית דפוס מאז 1995. קונספט, עיצוב גרפי והדפסה.</p>
       </div>
-      <div><h3>ניווט</h3><ul><li><a href="#products">מוצרים</a></li><li><a href="#events">עיצוב לאירועים</a></li><li><a href="#contact">מי אנחנו וצור קשר</a></li><li><a href="events.html">סטודיו העיצוב</a></li></ul></div>
+      <div><h3>ניווט</h3><ul><li><a href="#products">מוצרים</a></li><li><a href="#catalog">קטלוג עבודות</a></li><li><a href="#events">עיצוב לאירועים</a></li><li><a href="#contact">מי אנחנו וצור קשר</a></li><li><a href="events.html">סטודיו העיצוב</a></li></ul></div>
       <div><h3>יצירת קשר</h3><ul><li>טל': <a data-tel href="tel:+97239515333">03-9515333</a></li><li>פקס: 03-9614448</li><li><a data-mail href="mailto:Miki@as-itam.co.il">Miki@as-itam.co.il</a></li></ul></div>
       <div><h3>כתובת</h3><p>אליהו איתן 3, בית גירון<br>א.ת. החדש, ראשון לציון<br>מיקוד 7570305</p></div>
     </div>
@@ -291,6 +411,13 @@
   </div>
   <div class="a11y-foot"><button class="btn btn-sm btn-ghost" data-a11y="reset">איפוס</button><a href="accessibility.html">הצהרת נגישות</a><button class="btn btn-sm btn-dark" data-a11y="close">סגירה</button></div>
 </div>
+
+<dialog class="lightbox" id="lightbox" aria-label="תמונה מהקטלוג">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb-btn lb-close" aria-label="סגירה">×</button>
+  <button type="button" class="lb-btn lb-prev" aria-label="התמונה הקודמת">›</button>
+  <button type="button" class="lb-btn lb-next" aria-label="התמונה הבאה">‹</button>
+</dialog>
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/site.js"></script>

@@ -166,6 +166,47 @@
     navLinks.forEach(function (a) { var t = document.querySelector(a.getAttribute("href")); if (t) spy.observe(t); });
   }
 
+  // ---------- קטלוג: סינון לפי קטגוריה ותצוגה מוגדלת ----------
+  var gallery = document.querySelector("[data-gallery]");
+  if (gallery) {
+    var fBtns = [].slice.call(document.querySelectorAll(".cf-btn"));
+    var setFilter = function (cat) {
+      fBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.filter === cat ? "true" : "false"); });
+      gallery.querySelectorAll("li").forEach(function (li) { li.hidden = cat !== "all" && li.dataset.cat !== cat; });
+    };
+    fBtns.forEach(function (b) { b.addEventListener("click", function () { setFilter(b.dataset.filter); }); });
+    document.querySelectorAll("[data-cat-link]").forEach(function (a) {
+      a.addEventListener("click", function () { setFilter(a.dataset.catLink); });
+    });
+
+    var lb = document.getElementById("lightbox");
+    if (lb && typeof lb.showModal === "function") {
+      var lbImg = lb.querySelector("img"), lbCap = lb.querySelector("figcaption"), cur = 0;
+      var visible = function () { return [].slice.call(gallery.querySelectorAll("li:not([hidden]) .g-item")); };
+      var show = function (i) {
+        var items = visible(); if (!items.length) return;
+        cur = (i + items.length) % items.length;
+        var a = items[cur];
+        lbImg.src = a.getAttribute("href");
+        lbImg.width = +a.dataset.w; lbImg.height = +a.dataset.h;
+        lbImg.alt = a.querySelector("img").alt;
+        lbCap.textContent = a.dataset.caption;
+      };
+      gallery.addEventListener("click", function (e) {
+        var a = e.target.closest(".g-item"); if (!a) return;
+        e.preventDefault(); show(visible().indexOf(a)); lb.showModal();
+      });
+      lb.querySelector(".lb-close").addEventListener("click", function () { lb.close(); });
+      lb.querySelector(".lb-prev").addEventListener("click", function () { show(cur - 1); });
+      lb.querySelector(".lb-next").addEventListener("click", function () { show(cur + 1); });
+      lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+      lb.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") show(cur + 1);
+        if (e.key === "ArrowRight") show(cur - 1);
+      });
+    }
+  }
+
   // ---------- form validation helper ----------
   window.validateForm = function (form) {
     var firstBad = null;
