@@ -15,11 +15,11 @@
  *   5. כל הסודות (מפתחות API של חברת הסליקה) רק ב-Script Properties. לא בקוד ולא בגיטהאב.
  *
  * הגדרות (Project Settings → Script Properties):
- *   PAYMENT_PROVIDER   — ריק = כבוי · demo = מצב בדיקה (בלי כסף אמיתי) · שם חברת הסליקה אחרי שיחובר מתאם
+ *   PAYMENT_PROVIDER   — ריק = כבוי · demo = מצב בדיקה (בלי כסף אמיתי) · grow = Grow (משולם)
  *   SITE_URL           — כתובת האתר, למשל https://www.asitam.co.il (בלי / בסוף)
  *   PAY_METHODS        — אמצעי תשלום פעילים, ברירת מחדל: card,bit
  *   PAY_LINK_SECRET    — נוצר אוטומטית ב-setupPayments(). לא לשתף. החלפה שלו מבטלת את כל הקישורים הקיימים.
- *   מפתחות של חברת הסליקה — יתווספו כשנחבר אותה (למשל PAY_TERMINAL, PAY_API_KEY).
+ *   GROW_USER_ID, GROW_PAGE_CODE_CARD, GROW_PAGE_CODE_BIT, GROW_ENV — פרטי Grow (ראו המתאם grow למטה). מגיעים מ-Grow, לא לשתף.
  *
  * הפעלה ראשונה: להריץ פעם אחת את setupPayments() מהעורך.
  * מאותו רגע, כשמזינים מחיר בעמודה "הצעת מחיר (₪)" בגיליון ההזמנות, נוצר אוטומטית קישור תשלום
@@ -27,7 +27,7 @@
  */
 
 var PAY_SHEET = 'תשלומים';
-var PAY_HEADERS = ['מזהה תשלום', 'מספר פנייה', 'נוצר', 'אמצעי', 'סכום (₪)', 'סטטוס', 'חברת סליקה', 'מזהה עסקה', '4 ספרות', 'מספר אישור', 'עודכן', 'חתימת callback'];
+var PAY_HEADERS = ['מזהה תשלום', 'מספר פנייה', 'נוצר', 'אמצעי', 'סכום (₪)', 'סטטוס', 'חברת סליקה', 'מזהה עסקה', '4 ספרות', 'מספר אישור', 'עודכן', 'חתימת callback', 'טוקן תהליך'];
 var COL_PRICE = 'הצעת מחיר (₪)';
 var COL_LINK = 'קישור לתשלום';
 var COL_PAID = 'שולם';
@@ -60,25 +60,70 @@ var PAY_PROVIDERS = {
     },
   },
 
-  /* תבנית לחברת סליקה אמיתית. כשתבחרו חברה (למשל משולם/Grow, PayPlus, Cardcom, Tranzila — כולן תומכות גם בביט),
-   * מעתיקים את הבלוק, משנים שם, וממלאים לפי התיעוד הרשמי שלה:
-   *
-   * myprovider: {
-   *   label: 'שם החברה',
-   *   methods: ['card', 'bit'],
-   *   hosts: ['secure.example-provider.co.il'],
-   *   createSession: function (p) {
-   *     var props = PropertiesService.getScriptProperties();
-   *     var res = UrlFetchApp.fetch('<כתובת יצירת דף תשלום מהתיעוד>', { method: 'post', muteHttpExceptions: true,
-   *       contentType: 'application/json', payload: JSON.stringify({ ...לפי התיעוד, כולל p.amount, p.successUrl, p.callbackUrl... }) });
-   *     var j = JSON.parse(res.getContentText());
-   *     return { url: j.<כתובת הדף>, ref: j.<מזהה העסקה> };
-   *   },
-   *   confirm: function (payment, params) {
-   *     // שאילתה ישירה לחברה לפי payment.ref, ולהחזיר status/amount/last4/approval
-   *   },
-   * },
+  /* Grow (משולם) — אשראי וביט בדף התשלום המאובטח של Grow.
+   * תיעוד: https://developers.grow.business/reference/introduction
+   * Script Properties:
+   *   GROW_USER_ID        — מזהה העסק (userId) שמקבלים מ-Grow
+   *   GROW_PAGE_CODE_CARD — pageCode של דף התשלום באשראי
+   *   GROW_PAGE_CODE_BIT  — pageCode של דף התשלום בביט (ב-Grow לכל אמצעי תשלום יש pageCode משלו)
+   *   GROW_ENV            — sandbox (ברירת מחדל, סביבת בדיקות) או live אחרי ש-Grow מאשרים מעבר לייצור
+   * ביט: ל-Grow אין סביבת בדיקה לביט. תשלום בביט הוא תמיד כסף אמיתי.
    */
+  grow: {
+    label: 'Grow',
+    methods: ['card', 'bit'],
+    hosts: [],
+    hostSuffixes: ['meshulam.co.il', 'grow.link', 'grow.business'],
+    createSession: function (p) {
+      var pageCode = growPageCode_(p.method);
+      var payload = {
+        pageCode: pageCode,
+        userId: growProp_('GROW_USER_ID'),
+        chargeType: '1',
+        sum: Number(p.amount).toFixed(2),
+        successUrl: p.successUrl,
+        cancelUrl: p.cancelUrl,
+        notifyUrl: p.callbackUrl,
+        description: 'הזמנה ' + p.orderId,
+        cField1: p.paymentId,
+        cField2: p.orderId,
+      };
+      var name = growText_(p.customer.name);
+      if (name.split(' ').length >= 2) payload['pageField[fullName]'] = name;
+      var phone = String(p.customer.phone || '').replace(/\D/g, '').replace(/^972/, '0');
+      if (/^05\d{8}$/.test(phone)) payload['pageField[phone]'] = phone;
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(p.customer.email || ''))) payload['pageField[email]'] = String(p.customer.email);
+      var j = growCall_('createPaymentProcess', payload);
+      var d = j.data || {};
+      if (!d.url || !d.processId || !d.processToken) throw new Error('Grow: תשובה לא צפויה ביצירת תשלום');
+      return { url: String(d.url), ref: String(d.processId), token: String(d.processToken) };
+    },
+    confirm: function (payment, params) {
+      var pageCode = growPageCode_(payment.method === METHOD_NAMES.bit ? 'bit' : 'card');
+      var cb = growFlatten_(params);
+      var fromCallback = !!(cb.processId || cb.transactionId);
+      if (fromCallback) {
+        // ההודעה חייבת להתאים לתהליך שאנחנו יצרנו (processToken ידוע רק לנו ול-Grow)
+        if (String(cb.processId) !== payment.ref || !safeEqual_(String(cb.processToken || ''), payment.procToken)) return { status: 'pending' };
+        if (cb.customFields_cField1 && cb.customFields_cField1 !== payment.id) return { status: 'pending' };
+      }
+      // בדיקה ישירה מול Grow, בלי לסמוך על ההודעה בלבד
+      var tx = null;
+      try {
+        var info = growCall_('getPaymentProcessInfo', { pageCode: pageCode, processId: payment.ref, processToken: payment.procToken });
+        tx = growPaidTx_(info.data);
+      } catch (err) { console.warn('Grow getPaymentProcessInfo: ' + err); }
+      if (!tx && fromCallback && growIsPaid_(cb)) tx = cb;   // ההודעה כבר אומתה ב-k הסודי וב-processToken
+      if (!tx) return { status: 'pending' };
+      if (fromCallback) {
+        // Grow דורשים לאשר קבלה של כל עסקה מוצלחת. לא משנה את העסקה עצמה.
+        try { var a = { pageCode: pageCode }; Object.keys(cb).forEach(function (k) { if (k.indexOf('_') < 0 && k !== 'pay_cb') a[k] = cb[k]; });
+          growCall_('approveTransaction', a); } catch (err) { console.warn('Grow approveTransaction: ' + err); }
+      }
+      return { status: 'paid', ref: String(tx.transactionId || payment.ref), amount: Number(tx.sum),
+        last4: tx.cardSuffix || '', approval: tx.asmachta || '' };
+    },
+  },
 };
 
 /* ================================================================ הגדרה */
@@ -163,7 +208,7 @@ function payStart_(d) {
   if (!safeRedirect_(session.url, p)) throw new Error('כתובת תשלום לא מורשית');
 
   paySheet_().appendRow([paymentId, o.id, new Date(), METHOD_NAMES[method] || method, o.amount, 'ממתין', providerName_(),
-    session.ref || '', '', '', new Date(), sha256_(cbSecret)]);
+    session.ref || '', '', '', new Date(), sha256_(cbSecret), session.token || '']);
   return { ok: true, url: session.url };
 }
 
@@ -236,6 +281,54 @@ function applyResult_(pay, res) {
   } finally { lock.releaseLock(); }
 }
 
+/* ================================================================ Grow */
+
+function growProp_(k) {
+  var v = String(PropertiesService.getScriptProperties().getProperty(k) || '').trim();
+  if (!v) throw new Error('חסר ' + k + ' ב-Script Properties');
+  return v;
+}
+function growPageCode_(method) { return growProp_(method === 'bit' ? 'GROW_PAGE_CODE_BIT' : 'GROW_PAGE_CODE_CARD'); }
+function growBase_() {
+  var env = String(PropertiesService.getScriptProperties().getProperty('GROW_ENV') || 'sandbox').trim();
+  return env === 'live' ? 'https://secure.meshulam.co.il/api/light/server/1.0/' : 'https://sandbox.meshulam.co.il/api/light/server/1.0/';
+}
+/** Grow לא מקבלים תווים מיוחדים בשדות */
+function growText_(s) { return String(s || '').replace(/[^\u0590-\u05FFa-zA-Z0-9 .\-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60); }
+
+function growCall_(method, payload) {
+  var res = UrlFetchApp.fetch(growBase_() + method, { method: 'post', payload: payload, muteHttpExceptions: true });
+  var j; try { j = JSON.parse(res.getContentText()); } catch (e) { throw new Error('Grow ' + method + ': HTTP ' + res.getResponseCode()); }
+  if (Number(j.status) !== 1) throw new Error('Grow ' + method + ': ' + (j.err && (j.err.message || JSON.stringify(j.err)) || 'שגיאה'));
+  return j;
+}
+
+/** הודעת Grow מגיעה כטופס (data[asmachta]=...) או כ-JSON. מחזיר אובייקט שטוח: asmachta, customFields_cField1 ... */
+function growFlatten_(params) {
+  var out = {};
+  var put = function (k, v) {
+    k = String(k).replace(/^data\[/, '').replace(/\]\[/g, '_').replace(/[\[\]]/g, '');
+    if (v !== null && typeof v === 'object') Object.keys(v).forEach(function (kk) { put(k + '_' + kk, v[kk]); });
+    else out[k] = String(v == null ? '' : v);
+  };
+  Object.keys(params || {}).forEach(function (k) { if (k !== '_body') put(k, params[k]); });
+  if (params && params._body && !out.processId) {
+    try { var j = JSON.parse(params._body); Object.keys(j.data || j).forEach(function (k) { put(k, (j.data || j)[k]); }); } catch (e) {}
+  }
+  return out;
+}
+
+/** statusCode 2 = שולם ב-Grow */
+function growIsPaid_(t) { return t && (String(t.statusCode) === '2' || String(t.status) === 'שולם'); }
+
+/** מוצא בתשובת getPaymentProcessInfo עסקה ששולמה (המבנה בתיעוד לא מפורט, לכן בודקים כמה צורות) */
+function growPaidTx_(data) {
+  if (!data) return null;
+  var list = [].concat(data.transactions || [], data.transaction || [], [data]);
+  for (var i = 0; i < list.length; i++) if (growIsPaid_(list[i]) && list[i].sum != null) return list[i];
+  return null;
+}
+
 /* ================================================================ עזרים */
 
 function authOrder_(d) {
@@ -278,7 +371,7 @@ function payments_() {
   if (last < 2) return [];
   return sh.getRange(2, 1, last - 1, PAY_HEADERS.length).getValues().map(function (v, i) {
     return { row: i + 2, id: String(v[0]), orderId: String(v[1]), method: String(v[3]), amount: Number(v[4]), status: String(v[5]),
-      provider: String(v[6]), ref: String(v[7]), cbHash: String(v[11]) };
+      provider: String(v[6]), ref: String(v[7]), cbHash: String(v[11]), procToken: String(v[12] || '') };
   });
 }
 
@@ -290,7 +383,7 @@ function paySheet_() {
     sh.appendRow(PAY_HEADERS);
     sh.setFrozenRows(1); sh.setRightToLeft(true);
     sh.getRange(1, 1, 1, PAY_HEADERS.length).setFontWeight('bold').setBackground('#14183a').setFontColor('#ffffff');
-    sh.hideColumns(PAY_HEADERS.length);   // עמודת ה-hash לא מעניינת את בעל העסק
+    sh.hideColumns(PAY_HEADERS.length - 1, 2);   // עמודות טכניות שלא מעניינות את בעל העסק
   }
   return sh;
 }
@@ -327,7 +420,8 @@ function safeRedirect_(url, p) {
   var m = /^https:\/\/([^\/:?#]+)(?:[\/?#]|$)/.exec(String(url || ''));
   if (!m) return false;
   var host = m[1].toLowerCase(), site = /^https:\/\/([^\/:?#]+)/.exec(siteUrl_())[1].toLowerCase();
-  return host === site || (p.hosts || []).indexOf(host) >= 0;
+  if (host === site || (p.hosts || []).indexOf(host) >= 0) return true;
+  return (p.hostSuffixes || []).some(function (s) { return host === s || host.slice(-(s.length + 1)) === '.' + s; });
 }
 
 function parseAmount_(v) {
