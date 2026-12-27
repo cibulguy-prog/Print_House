@@ -5,6 +5,7 @@
  *   ai_design — מעביר את תיאור האירוע ל-Claude ומחזיר הצעות עיצוב
  *   order     — שומר את קובץ הדפוס ב-Drive, רושם שורה בגיליון ושולח מייל לבעל העסק וללקוח
  *   contact   — טופס "צור קשר"
+ *   pay_*     — תשלום הזמנה באשראי או בביט (בקובץ Payments.gs)
  *
  * הגדרות (Project Settings → Script Properties):
  *   ANTHROPIC_API_KEY  — מפתח API של Anthropic (חובה ל-AI; בלעדיו האתר משתמש במנוע המקומי)
@@ -40,17 +41,20 @@ function setup() {
   Logger.log('מפתח AI ' + (props.getProperty('ANTHROPIC_API_KEY') ? 'מוגדר' : 'לא מוגדר — האתר ישתמש במנוע המקומי'));
 }
 
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.pay_cb) return json_(paymentCallback_(e));   // הודעה מחברת הסליקה (Payments.gs)
   return json_({ ok: true, service: 'asitam-site', ai: !!PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY') });
 }
 
 function doPost(e) {
   try {
+    if (e.parameter && e.parameter.pay_cb) return json_(paymentCallback_(e));    // הודעה מחברת הסליקה (Payments.gs)
     var body = JSON.parse(e.postData.contents);
     var data = body.data || {};
     if (body.action === 'ai_design') return json_(aiDesign_(data));
     if (body.action === 'order') return json_(order_(data));
     if (body.action === 'contact') return json_(contact_(data));
+    if (/^pay_/.test(body.action)) return json_(paymentAction_(body.action, data));   // תשלומים (Payments.gs)
     return json_({ ok: false, error: 'unknown action' });
   } catch (err) {
     console.error(err);
