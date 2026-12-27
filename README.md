@@ -61,7 +61,7 @@ API_URL: "https://script.google.com/macros/s/XXXX/exec",
 ### שלב 4: אחסון
 המלצה: **Netlify** (חינם, HTTPS, חיבור לדומיין as-itam.co.il):
 1. ב-https://app.netlify.com ← Add new site ← Import from Git ← בוחרים את המאגר `print_house`.
-2. Base directory: ריק · Build command: ריק · Publish directory: `.` (שורש המאגר).
+2. לא משנים את הגדרות הבנייה: `netlify.toml` כבר קובע שיתפרסמו רק הדפים ו-`assets`, בלי קוד השרת.
 3. Domain management ← מוסיפים `as-itam.co.il` ומעדכנים אצל רשם הדומיין את רשומות ה-DNS לפי ההוראות.
 
 חלופה: GitHub Pages של המאגר (Settings ← Pages ← Branch: main, תיקייה `/`), והאתר יהיה זמין בכתובת הראשית של Pages.

@@ -1,0 +1,4 @@
+# מעלים לאתר רק את הדפים והקבצים שהגולשים צריכים. קוד השרת (backend) וה-README לא מתפרסמים.
+[build]
+  command = "rm -rf dist && mkdir dist && cp -r *.html assets _headers dist/"
+  publish = "dist"
