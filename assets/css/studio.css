@@ -38,7 +38,7 @@
 
 /* editor */
 .editor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 1.6rem; align-items: start; }
-@media (max-width: 960px) { .editor { grid-template-columns: 1fr; } .preview-col { order: -1; } }
+@media (max-width: 960px) { .editor { grid-template-columns: minmax(0, 1fr); } .preview-col { order: -1; } }
 .panel-tabs { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .tablist { display: flex; border-bottom: 1px solid var(--line); background: var(--surface-2); overflow-x: auto; }
 .tablist button {
@@ -133,6 +133,7 @@ fieldset.group legend { font: 700 1.1rem var(--font-head); color: var(--ink); pa
 .progress-box .spinner { width: 42px; height: 42px; border-color: #eee; border-top-color: var(--magenta); border-width: 5px; margin-bottom: .8rem; }
 .demo-note { background: #fff6cc; border: 1px solid #f0d870; color: #5c4700; border-radius: var(--radius); padding: .7rem 1rem; font-size: .93rem; margin-bottom: 1rem; }
 .owner-link { font-size: .85rem; color: var(--muted); }
+.owner-link:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 /* ===== שפת "בית דפוס" — נקי, קווים דקים, בלי צללים מוגזמים ===== */
 .studio-hero { padding: 34px 0 6px; }

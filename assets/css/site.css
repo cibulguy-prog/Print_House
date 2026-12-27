@@ -11,6 +11,7 @@
   --muted: #57514a;
   --line: #e8e0d3;
   --line-2: #c9bca6;
+  --field-line: #857a69; /* גבול שדות: ניגודיות 3:1 לפחות */
   --red: #9e2b1f;
   --red-2: #7f2117;
   --teal: #2f5d57;
@@ -144,7 +145,7 @@ html.a11y-still .btn-ai svg { animation: none; }
   .main-nav ul { flex-direction: column; padding: .6rem 24px 1.2rem; }
   .main-nav a { padding: .85rem 0; font-size: 1.1rem; border-bottom: 1px solid var(--line); }
   .main-nav a::after { display: none; }
-  .header-cta .btn-call span { display: none; }
+  .header-cta .btn-call span:not(.sr-only) { display: none; }
 }
 @media (max-width: 560px) { .brand-sub { display: none; } .brand-logo { height: 40px; } .header-inner { min-height: 68px; } }
 
@@ -268,11 +269,11 @@ h2 { font-weight: 700; }
 .field .hint { font-size: .88rem; color: var(--muted); font-weight: 400; }
 .req { color: var(--red); }
 input[type=text], input[type=tel], input[type=email], input[type=number], input[type=date], select, textarea {
-  width: 100%; min-height: 50px; padding: .65rem .9rem; border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: #fff;
+  width: 100%; min-height: 50px; padding: .65rem .9rem; border: 1px solid var(--field-line); border-radius: var(--radius-sm); background: #fff;
   font: 1rem/1.5 var(--font); color: var(--text); transition: border-color .15s, box-shadow .15s;
 }
 textarea { min-height: 120px; resize: vertical; }
-input:focus, select:focus, textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(28, 27, 25, .1); outline: none; }
+input:focus, select:focus, textarea:focus { border-color: var(--ink); box-shadow: none; outline: 3px solid var(--focus); outline-offset: 1px; }
 input[aria-invalid=true], textarea[aria-invalid=true], select[aria-invalid=true] { border-color: #b3261e; }
 .error-msg { color: #b3261e; font-size: .9rem; margin-top: .25rem; }
 .check { display: flex; gap: .6rem; align-items: flex-start; }
@@ -282,6 +283,10 @@ input[aria-invalid=true], textarea[aria-invalid=true], select[aria-invalid=true]
 .form-status.ok { background: #e4eee0; color: #1f4d1b; }
 .form-status.err { background: #f6e2dd; color: #7f1d1d; }
 .form-status.info { background: var(--paper-2); color: var(--ink); }
+
+.privacy-note { font-size: .88rem; color: var(--muted); line-height: 1.6; margin: 1rem 0; }
+/* שדה מלכודת לרובוטים: מוסתר מאנשים ומקוראי מסך */
+.hp-field { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ---- footer ---- */
 .site-footer { background: #241f1b; color: #c8bfb2; padding-block: 64px 26px; }
@@ -295,6 +300,7 @@ input[aria-invalid=true], textarea[aria-invalid=true], select[aria-invalid=true]
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); margin-top: 3rem; padding-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; font-size: .9rem; }
 @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
+.footer-bottom a { text-decoration: underline; }
 
 /* ---- כפתורים צפים ---- */
 .fab-wrap { position: fixed; bottom: 18px; inset-inline-start: 18px; z-index: 60; display: flex; flex-direction: column; gap: .6rem; }
@@ -318,14 +324,14 @@ input[aria-invalid=true], textarea[aria-invalid=true], select[aria-invalid=true]
 .a11y-panel .a11y-foot { display: flex; justify-content: space-between; align-items: center; margin-top: .8rem; font-size: .9rem; gap: .4rem; }
 
 /* מצבי נגישות */
-html.a11y-contrast { --paper: #fff; --card: #fff; --paper-2: #fff; --text: #000; --muted: #222; --line: #000; --line-2: #000; --red: #8a0020; }
+html.a11y-contrast { --paper: #fff; --card: #fff; --paper-2: #fff; --text: #000; --muted: #222; --line: #000; --line-2: #000; --field-line: #000; --red: #8a0020; }
 html.a11y-contrast .site-footer { background: #000 !important; color: #fff; }
 html.a11y-contrast .samples { display: none; }
 html.a11y-links a { text-decoration: underline !important; outline: 2px dashed currentColor; outline-offset: 2px; }
 html.a11y-readable body, html.a11y-readable h1, html.a11y-readable h2, html.a11y-readable h3 { font-family: Arial, sans-serif !important; }
 html.a11y-readable body { line-height: 1.95; word-spacing: .12em; }
 html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-html.a11y-gray body { filter: grayscale(1); }
+html.a11y-gray { filter: grayscale(1); }
 html.a11y-cursor, html.a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l16 10-7 1 4 8-3 1-4-8-6 5z' fill='black' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E") 4 2, auto !important; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -377,7 +383,8 @@ html.a11y-still .reveal, .no-js .reveal { opacity: 1; transform: none; }
 .photo-quality { border-radius: var(--radius-sm); padding: .6rem .8rem; font-size: .9rem; margin: .8rem 0 0; }
 .photo-quality.ok { background: #eef5ec; color: var(--ok); border: 1px solid #cfe2ca; }
 .photo-quality.low { background: #fbefe9; color: var(--red-2); border: 1px solid #efcfc4; }
-#guides[aria-pressed=true] { border-color: #1f7ab8; color: #1f7ab8; }
+#guides[aria-pressed=true] { border-color: #17618f; color: #17618f; }
+#guides[aria-pressed=true]:hover { color: #fff; }
 
 /* ===== מוצרים ושירותים לפי קטגוריות ===== */
 .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; align-items: start; }

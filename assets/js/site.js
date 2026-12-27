@@ -210,8 +210,8 @@
   // ---------- form validation helper ----------
   window.validateForm = function (form) {
     var firstBad = null;
-    form.querySelectorAll("[required]").forEach(function (inp) {
-      var ok = inp.type === "checkbox" ? inp.checked : inp.value.trim() !== "" && inp.checkValidity();
+    form.querySelectorAll("[required], input[type=email]").forEach(function (inp) {
+      var ok = inp.type === "checkbox" ? inp.checked : (!inp.required || inp.value.trim() !== "") && inp.checkValidity();
       inp.setAttribute("aria-invalid", ok ? "false" : "true");
       var errId = inp.id + "-err", err = document.getElementById(errId);
       if (!ok) {
