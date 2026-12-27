@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl" class="no-js">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>סטודיו אירועים | א.ס. איתם סחר</title>
   <meta name="description" content="עצבו בעצמכם הזמנות, תפריטים, מספרי שולחן, מגנטים ומדבקות לחתונה, בר/בת מצווה, יום הולדת, ברית וחינה בעזרת AI, ושלחו לבית הדפוס לקבלת הצעת מחיר.">
@@ -46,7 +48,7 @@
 
 <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
 
-<div class="topbar"><div class="container"><span>ראשון–חמישי 08:00–17:00</span><span class="tb-addr">אליהו איתן 3, א.ת. החדש, ראשון לציון<span class="sep" aria-hidden="true">|</span><a data-tel href="tel:+97239515333">03-9515333</a></span></div></div>
+<div class="topbar" role="region" aria-label="שעות פעילות וטלפון"><div class="container"><span>ראשון–חמישי 08:00–17:00</span><span class="tb-addr">אליהו איתן 3, א.ת. החדש, ראשון לציון<span class="sep" aria-hidden="true">|</span><a data-tel href="tel:+97239515333">03-9515333</a></span></div></div>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="א.ס. איתם סחר — דף הבית">
@@ -116,7 +118,7 @@
             <div class="ai-box">
               <label for="ai-prompt" style="font-weight:700;display:block;margin-bottom:.4rem">תארו את האירוע ואת הסגנון שאתם אוהבים</label>
               <textarea id="ai-prompt" placeholder="לדוגמה: החתונה של דנה ויוסי ב-12.6.26 בגן אירועים, סגנון כפרי בצבעי ירוק זית ושמנת"></textarea>
-              <div class="chips" aria-label="רעיונות לתיאור">
+              <div class="chips" role="group" aria-label="רעיונות לתיאור">
                 <button type="button" class="chip" data-idea="סגנון כפרי ובוטני, צבעי ירוק זית ושמנת">כפרי ובוטני</button>
                 <button type="button" class="chip" data-idea="יוקרתי ואלגנטי, שחור וזהב">שחור וזהב</button>
                 <button type="button" class="chip" data-idea="רומנטי ועדין בגווני ורוד עתיק">רומנטי ורוד</button>
@@ -126,9 +128,9 @@
               </div>
               <button type="button" class="btn btn-ai" id="ai-go"><svg aria-hidden="true"><use href="#i-spark"/></svg><span>צרו לי עיצובים</span></button>
               <p class="ai-msg" id="ai-msg" aria-live="polite"></p>
-              <div class="variants" id="ai-variants" aria-label="הצעות עיצוב"></div>
+              <div class="variants" id="ai-variants" role="group" aria-label="הצעות עיצוב"></div>
             </div>
-            <p style="color:var(--muted);font-size:.92rem;margin:.9rem 0 0">טיפ: כתבו שמות, תאריך, מקום וצבעים. ה-AI ימלא את הטקסטים ויציע 4 עיצובים. אחרי שבחרתם, אפשר לשנות כל פרט בלשוניות "טקסט" ו"סגנון".</p>
+            <p style="color:var(--muted);font-size:.92rem;margin:.9rem 0 0">אל תכתבו כאן מידע רגיש. טיפ: כתבו שמות, תאריך, מקום וצבעים. ה-AI ימלא את הטקסטים ויציע 4 עיצובים. אחרי שבחרתם, אפשר לשנות כל פרט בלשוניות "טקסט" ו"סגנון".</p>
           </div>
 
           <div class="tabpanel" role="tabpanel" id="tp-text" aria-labelledby="tab-text" hidden>
@@ -165,6 +167,7 @@
           <div class="tabpanel" role="tabpanel" id="tp-photo" aria-labelledby="tab-photo" hidden>
             <p>אפשר להוסיף תמונה (למשל של בני הזוג או של חתן/כלת המצווה). התמונה תופיע בעיגול מעל הטקסט, ובמגנט לצד הטקסט.</p>
             <div class="field"><label for="photo-input">בחירת תמונה <span class="hint">(JPG או PNG)</span></label><input type="file" id="photo-input" accept="image/*"></div>
+            <p class="privacy-note">העלו רק תמונה שיש לכם זכות להשתמש בה, ושהמצולמים (ובקטינים, ההורים) הסכימו לשימוש בה. התמונה נשלחת אלינו רק עם שליחת ההזמנה.</p>
             <button type="button" class="btn btn-ghost btn-sm" id="photo-remove" hidden>הסרת התמונה</button>
             <p class="photo-quality" id="photo-quality" aria-live="polite" hidden></p>
             <p class="hint" style="color:var(--muted);font-size:.9rem;margin-top:1rem">ההדפסה נעשית ב-300 DPI, ולכן כדאי להעלות את התמונה המקורית ברזולוציה מלאה (לא צילום מסך ולא תמונה שנשלחה בוואטסאפ). נבדוק את התמונה לפני ההדפסה.</p>
@@ -245,13 +248,15 @@
               <div class="field"><label for="o-name">שם מלא <span class="req" aria-hidden="true">*</span></label><input type="text" id="o-name" name="name" autocomplete="name" required data-error="נא למלא שם"></div>
               <div class="field"><label for="o-phone">טלפון <span class="req" aria-hidden="true">*</span></label><input type="tel" id="o-phone" name="phone" autocomplete="tel" inputmode="tel" required pattern="[0-9+\-\s]{9,15}" data-error="נא למלא מספר טלפון תקין"></div>
               <div class="field full"><label for="o-email">דוא"ל <span class="req" aria-hidden="true">*</span> <span class="hint">(לשם נשלח את הצעת המחיר)</span></label><input type="email" id="o-email" name="email" autocomplete="email" required data-error="נא למלא כתובת דוא&quot;ל תקינה"></div>
-              <div class="field full"><label class="check"><input type="checkbox" id="o-consent" name="consent" required data-error="יש לאשר כדי שנוכל לשלוח הצעת מחיר"><span>אני מאשר/ת שהעיצוב והפרטים יישלחו לא.ס. איתם לצורך הכנת הצעת מחיר. ידוע לי שההזמנה תאושר רק אחרי שאקבל ואאשר הצעת מחיר.</span></label></div>
+              <div class="field full"><label class="check"><input type="checkbox" id="o-consent" name="consent" required data-error="יש לאשר כדי שנוכל לשלוח הצעת מחיר"><span>אני מאשר/ת שהעיצוב והפרטים יישלחו לא.ס. איתם לצורך הכנת הצעת מחיר. ידוע לי שההזמנה תאושר רק אחרי שאקבל ואאשר הצעת מחיר. קראתי את <a href="terms.html" target="_blank" rel="noopener">התקנון<span class="sr-only"> (נפתח בחלון חדש)</span></a>.</span></label></div>
             </div>
           </fieldset>
 
           <div class="specs-line" role="note">
             <strong>הקובץ שיישלח אלינו מוכן לדפוס:</strong> PDF ברזולוציה 300 DPI, עם גלישה של 3 מ"מ מכל צד, וטקסטים ומסגרות במרחק 5 מ"מ לפחות מהקצה, לפי מפרט הקבצים של בית הדפוס.
           </div>
+          <div class="hp-field" aria-hidden="true"><label>נא להשאיר ריק<input type="text" name="company_url" tabindex="-1" autocomplete="off"></label></div>
+          <p class="privacy-note">אין חובה חוקית למסור את הפרטים, אבל בלעדיהם לא נוכל לטפל בפנייה. המידע נשמר אצל א.ס. איתם סחר בע"מ ומשמש להכנת הצעת המחיר ולביצוע ההזמנה בלבד. ספקי הדוא"ל והאחסון שלנו (Google) מעבדים אותו עבורנו. אפשר לבקש לעיין במידע, לתקן אותו או למחוק אותו: <a href="mailto:office@asitam.co.il">office@asitam.co.il</a>. פירוט ב<a href="privacy.html">מדיניות הפרטיות</a>.</p>
           <button type="submit" class="btn btn-primary" id="submit-order"><svg aria-hidden="true"><use href="#i-mail"/></svg>שליחת העיצוב לקבלת הצעת מחיר</button>
           <div id="order-status" class="form-status" aria-live="polite"></div>
         </form>
@@ -302,7 +307,7 @@
   <div class="container">
     <div class="footer-bottom" style="border:0;margin:0;padding:0">
       <span>© <span data-year>2026</span> א.ס. איתם סחר בע"מ · אליהו איתן 3, ראשון לציון · <a data-tel href="tel:+97239515333">03-9515333</a></span>
-      <span><a href="accessibility.html">הצהרת נגישות</a> · <a href="privacy.html">מדיניות פרטיות</a></span>
+      <span><a href="accessibility.html">הצהרת נגישות</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תקנון</a> · <a href="terms.html#cancel">ביטול עסקה</a></span>
     </div>
   </div>
 </footer>
@@ -327,10 +332,10 @@
 </div>
 
 <div class="progress-overlay" id="progress" hidden role="alertdialog" aria-modal="true" aria-labelledby="progress-text">
-  <div class="progress-box"><span class="spinner" aria-hidden="true"></span><p id="progress-text" style="margin:0;font-weight:700">מכינים את קובץ הדפוס…</p></div>
+  <div class="progress-box" tabindex="-1"><span class="spinner" aria-hidden="true"></span><p id="progress-text" style="margin:0;font-weight:700">מכינים את קובץ הדפוס…</p></div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="assets/vendor/jspdf-4.2.1.umd.min.js" defer></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/studio-catalog.js"></script>

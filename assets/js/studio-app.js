@@ -22,6 +22,32 @@
   };
   var history = [];
 
+  // ---------- בדיקת עיצוב שנטען מקובץ או מטיוטה ----------
+  // design.json מגיע מלקוחות, ולכן מקבלים ממנו רק ערכים מוכרים. ערך זר היה יכול להריץ קוד בדפדפן של בעל העסק.
+  function has(o, k) { return typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k); }
+  function num(v, min, max, def) { return typeof v === "number" && isFinite(v) ? Math.min(max, Math.max(min, v)) : def; }
+  function cleanDesign(d) {
+    d = d && typeof d === "object" ? d : {};
+    var st = d.style && typeof d.style === "object" ? d.style : {}, given = st.colors || {};
+    var out = styleFromTemplate(has(S.TEMPLATES, st.template) ? st.template : "classic-gold", has(S.PALETTES, st.palette) ? st.palette : null, has(S.FONTS, st.fonts) ? st.fonts : null);
+    if (st.template === "custom") out.template = "custom";
+    if (st.palette === "custom") out.palette = "custom";
+    Object.keys(out.colors).forEach(function (k) { if (/^#[0-9a-f]{6}$/i.test(given[k])) out.colors[k] = given[k]; });
+    if (has(S.BACKGROUNDS, st.background)) out.background = st.background;
+    if (has(S.FRAMES, st.frame)) out.frame = st.frame;
+    if (has(S.ORNAMENTS, st.ornament)) out.ornament = st.ornament;
+    out.align = st.align === "right" ? "right" : "center";
+    out.textScale = num(st.textScale, 0.7, 1.3, 1);
+    out.titleScale = num(st.titleScale, 0.6, 1.5, 1);
+    out.seed = num(st.seed, 0, 1e6, 7);
+    var product = has(S.PRODUCTS, d.product) ? d.product : null, texts = {};
+    if (product) S.PRODUCTS[product].fields.forEach(function (f) { var t = (d.texts || {})[f[0]]; if (typeof t === "string") texts[f[0]] = t.slice(0, 3000); });
+    return {
+      event: has(S.EVENTS, d.event) ? d.event : null, product: product, style: out, texts: texts,
+      photo: typeof d.photo === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d.photo) ? d.photo : null,
+    };
+  }
+
   // ---------- draft ----------
   function saveDraft() {
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ step: state.step, event: state.event, product: state.product, style: state.style, texts: state.texts, photo: state.photo, textsTouched: state.textsTouched })); }
@@ -30,7 +56,7 @@
     }
   }
   function loadDraft() {
-    try { var d = JSON.parse(localStorage.getItem(DRAFT_KEY)); if (d && d.event) Object.assign(state, d); } catch (e) {}
+    try { var d = JSON.parse(localStorage.getItem(DRAFT_KEY)); if (d && d.event) Object.assign(state, cleanDesign(d), { step: d.step, textsTouched: !!d.textsTouched }); } catch (e) {}
   }
 
   function design() { return { product: state.product, style: state.style, texts: state.texts, photo: state.photo }; }
@@ -407,9 +433,9 @@
   $("owner-file").addEventListener("change", function () {
     var f = this.files && this.files[0]; if (!f) return;
     f.text().then(function (txt) {
-      var d = JSON.parse(txt);
-      if (!d.product || !S.PRODUCTS[d.product] || !d.style) throw new Error("bad");
-      state.event = d.event || "other"; state.product = d.product; state.style = d.style; state.texts = d.texts || {}; state.photo = d.photo || null;
+      var raw = JSON.parse(txt), d = cleanDesign(raw);
+      if (!d.product || !raw.style) throw new Error("bad");
+      state.event = d.event || "other"; state.product = d.product; state.style = d.style; state.texts = d.texts; state.photo = d.photo;
       state.owner = true; $("dl-print").hidden = false; syncChoices(); goto(3);
     }).catch(function () { alert("הקובץ אינו קובץ עיצוב תקין"); });
   });
@@ -461,7 +487,9 @@
     if (!window.validateForm(form)) return;
     var fd = Object.fromEntries(new FormData(form).entries());
     fd.doubleSided = !!$("sides").checked && !$("sides-wrap").hidden;
-    var overlay = $("progress"); overlay.hidden = false;
+    var overlay = $("progress"), main = $("main");
+    var busy = function (on) { overlay.hidden = !on; main.inert = on; };
+    busy(true); overlay.querySelector(".progress-box").focus();
     $("progress-text").textContent = "מכינים את קובץ הדפוס…";
     var d = design();
     buildPdf(d).then(function (r) {
@@ -469,6 +497,7 @@
       var designJson = { event: state.event, product: state.product, style: state.style, texts: state.texts, photo: state.photo, v: 1 };
       var P = S.PRODUCTS[state.product];
       var payload = {
+        company_url: fd.company_url || "",
         customer: { name: fd.name, phone: fd.phone, email: fd.email },
         order: {
           event: S.EVENTS[state.event].name, product: P.name, size: P.desc, sizeMm: P.w + "×" + P.h,
@@ -498,12 +527,13 @@
         return res;
       });
     }).then(function () {
-      overlay.hidden = true;
+      busy(false);
       state.lastOrderEvent = state.event;
       goto("done");
       $("done-title").focus();
     }).catch(function (err) {
-      overlay.hidden = true;
+      busy(false);
+      $("submit-order").focus();
       var B = (window.SITE_CONFIG || {}).business || {};
       window.showStatus(status, "err", "לא הצלחנו לשלוח את העיצוב (" + (err && err.message === "jspdf" ? "רכיב יצירת ה-PDF לא נטען" : "תקלת תקשורת") + "). נסו שוב בעוד רגע, או התקשרו: <a href='tel:" + B.phoneIntl + "'>" + B.phone + "</a>");
     });
