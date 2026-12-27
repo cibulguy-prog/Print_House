@@ -68,7 +68,6 @@ API_URL: "https://script.google.com/macros/s/XXXX/exec",
 
 ## לפני עלייה לאוויר
 - [ ] לפרוס מחדש את `backend/Code.gs` ב-Apps Script (Manage deployments ← New version).
-- [ ] להוסיף ח.פ. ב-`terms.html` וב-`privacy.html`.
 - [ ] לפרט ב-`accessibility.html` את הסדרי הנגישות במקום, ושם רכז/ת אם יש 25 עובדים ומעלה.
 - [ ] אישור בכתב מלקוחות שהמותג שלהם מופיע בקטלוג העבודות.
 - [ ] מעבר של עורך דין על התקנון ועל מדיניות הפרטיות.
